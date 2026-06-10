@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -18,6 +18,45 @@
   --breakpoint-2xl: 1536px;
 }
 
+/* ============================================================
+   Shafrah Design System — Modern Software Studio
+   Clean, professional, client-first. Brand blue + orange on
+   neutral off-white / light grays. Geometric sans typography.
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --primary: #1a6a9a;
+  --primary-dark: #145580;
+  --accent: #f5a623;
+  --accent-dark: #d9901a;
+
+  /* Neutrals — light, modern, professional */
+  --bg: #ffffff;
+  --bg-soft: #f6f8fa;       /* off-white section background */
+  --bg-muted: #eef2f5;      /* slightly deeper panel */
+  --border: #e4e9ee;        /* hairline borders */
+  --ink: #14202b;           /* near-black headings */
+  --ink-soft: #1a3a4a;      /* dark brand ink */
+  --muted: #586573;         /* body / secondary text */
+
+  /* Dark surface (footer / deep CTA) */
+  --deep: #102a3a;
+  --deep-2: #0c2230;
+
+  /* Type */
+  --font-body: "Inter", "Cairo", sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+
+  /* Surfaces */
+  --shadow-xs: 0 1px 2px rgba(20, 32, 43, 0.04);
+  --shadow-soft: 0 1px 3px rgba(20, 32, 43, 0.06), 0 8px 24px rgba(20, 32, 43, 0.06);
+  --shadow-lift: 0 8px 20px rgba(20, 32, 43, 0.08), 0 20px 48px rgba(20, 32, 43, 0.1);
+  --radius: 14px;
+  --radius-lg: 20px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -30,17 +69,36 @@ html {
 }
 
 body {
-  font-family: "Cairo", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.6;
-  color: #1a3a4a;
-  background-color: #ffffff;
+  color: var(--ink-soft);
+  background-color: var(--bg);
   min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Arabic uses Cairo for body text */
+[dir='rtl'] body,
+[lang='ar'] body {
+  font-family: "Cairo", sans-serif;
+}
+
+::selection {
+  background: rgba(26, 106, 154, 0.16);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Container */
 .container-custom {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -53,7 +111,7 @@ body {
 
 @media (min-width: 1024px) {
   .container-custom {
-    padding: 0 60px;
+    padding: 0 56px;
   }
 }
 
@@ -94,115 +152,182 @@ body {
   }
 }
 
-/* Typography */
+/* ============================================================
+   Typography — Space Grotesk (Latin) / IBM Plex Sans Arabic
+   ============================================================ */
 .heading-1 {
+  font-family: var(--font-display);
   font-size: 2.5rem;
-  line-height: 1.2;
+  line-height: 1.1;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 @media (min-width: 768px) {
   .heading-1 {
-    font-size: 3.5rem;
+    font-size: 3.4rem;
   }
 }
 
 @media (min-width: 1024px) {
   .heading-1 {
-    font-size: 4rem;
+    font-size: 3.9rem;
   }
 }
 
 .heading-2 {
-  font-size: 2rem;
-  line-height: 1.3;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.18;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 @media (min-width: 768px) {
   .heading-2 {
-    font-size: 2.5rem;
+    font-size: 2.4rem;
   }
 }
 
 .heading-3 {
-  font-size: 1.25rem;
-  line-height: 1.4;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.3;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 @media (min-width: 768px) {
   .heading-3 {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
 }
 
-/* Buttons */
+/* Arabic display headings use IBM Plex Sans Arabic, no negative tracking */
+[dir='rtl'] .heading-1,
+[dir='rtl'] .heading-2,
+[dir='rtl'] .heading-3,
+[lang='ar'] .heading-1,
+[lang='ar'] .heading-2,
+[lang='ar'] .heading-3 {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+/* Small uppercase eyebrow label */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+[dir='rtl'] .eyebrow {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ============================================================
+   Buttons — modern rounded
+   ============================================================ */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 32px;
-  font-size: 1rem;
+  gap: 9px;
+  padding: 13px 26px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
+  line-height: 1.2;
 }
 
 .btn-primary {
-  background-color: #1a6a9a;
+  background-color: var(--primary);
   color: white;
-  border-color: #1a6a9a;
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px rgba(26, 106, 154, 0.22);
 }
 
 .btn-primary:hover {
-  background-color: #145580;
-  border-color: #145580;
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(20, 85, 128, 0.28);
 }
 
 .btn-secondary {
-  background-color: transparent;
-  color: #1a6a9a;
-  border-color: #1a6a9a;
+  background-color: white;
+  color: var(--ink);
+  border-color: var(--border);
 }
 
 .btn-secondary:hover {
-  background-color: #1a6a9a;
-  color: white;
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
 }
 
 .btn-accent {
-  background-color: #f5a623;
-  color: white;
-  border-color: #f5a623;
+  background-color: var(--accent);
+  color: #2a1f08;
+  border-color: var(--accent);
+  box-shadow: 0 4px 14px rgba(245, 166, 35, 0.28);
 }
 
 .btn-accent:hover {
-  background-color: #d9901a;
-  border-color: #d9901a;
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #2a1f08;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(217, 144, 26, 0.32);
 }
 
-/* Cards */
+/* ============================================================
+   Cards — crisp, modern, soft corners
+   ============================================================ */
 .card {
+  position: relative;
   background: white;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px 26px;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   text-align: center;
 }
 
 .card:hover {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lift);
   transform: translateY(-4px);
+  border-color: rgba(26, 106, 154, 0.28);
 }
 
-/* Icon Box */
+/* Icon Box — modern rounded square */
 .icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.icon-box-round {
   width: 64px;
   height: 64px;
   border-radius: 16px;
@@ -212,40 +337,43 @@ body {
   margin: 0 auto 20px;
 }
 
-.icon-box-round {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-}
-
-/* Sections */
+/* ============================================================
+   Sections
+   ============================================================ */
 .section {
-  padding: 80px 0;
+  padding: 72px 0;
 }
 
 @media (min-width: 768px) {
   .section {
-    padding: 100px 0;
+    padding: 92px 0;
   }
 }
 
 @media (min-width: 1024px) {
   .section {
-    padding: 120px 0;
+    padding: 104px 0;
   }
 }
 
 .section-header {
   text-align: center;
-  max-width: 700px;
-  margin: 0 auto 60px;
+  max-width: 680px;
+  margin: 0 auto 56px;
 }
 
-/* Footer Grid */
+/* ============================================================
+   Subtle geometric accent — the single allowed flourish.
+   A faint dotted grid, used in one hero spot only. Modern, techy.
+   ============================================================ */
+.dot-grid {
+  background-image: radial-gradient(rgba(26, 106, 154, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ============================================================
+   Footer Grid
+   ============================================================ */
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;

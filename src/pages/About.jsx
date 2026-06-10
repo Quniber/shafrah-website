@@ -1,7 +1,18 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from '../components/common/LangLink';
 import { motion } from 'framer-motion';
-import { Target, Compass, Award, Lightbulb, Shield, Users, Code, Zap, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Target, Compass, Award, Lightbulb, Shield, Users, ArrowRight, ArrowLeft, Calendar, MapPin, UsersRound, Sparkles } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
+};
+
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
 
 const About = () => {
   const { t } = useTranslation();
@@ -9,535 +20,283 @@ const About = () => {
   const Arrow = isRTL ? ArrowLeft : ArrowRight;
 
   const values = [
-    { icon: Award, key: 'excellence', color: '#f5a623' },
-    { icon: Lightbulb, key: 'innovation', color: '#60a5fa' },
-    { icon: Shield, key: 'integrity', color: '#10b981' },
-    { icon: Users, key: 'partnership', color: '#a855f7' },
+    { icon: Award, key: 'excellence' },
+    { icon: Lightbulb, key: 'innovation' },
+    { icon: Shield, key: 'integrity' },
+    { icon: Users, key: 'partnership' },
   ];
 
-  const codeSnippets = ['const', 'async', 'await', 'export', 'import', 'function'];
+  const facts = [
+    { icon: Calendar, label: isRTL ? 'تأسست' : 'Founded', value: '2024' },
+    { icon: MapPin, label: isRTL ? 'المقر' : 'Location', value: isRTL ? 'قطر' : 'Qatar' },
+    { icon: UsersRound, label: isRTL ? 'الفريق' : 'Team', value: isRTL ? '+10 خبراء' : '10+ experts' },
+    { icon: Sparkles, label: isRTL ? 'التركيز' : 'Focus', value: isRTL ? 'التميّز الرقمي' : 'Digital Excellence' },
+  ];
 
   return (
-    <div style={{ background: '#0f172a', minHeight: '100vh', direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
-      {/* Hero Section */}
-      <section style={{
-        position: 'relative',
-        paddingTop: '160px',
-        paddingBottom: '100px',
-        overflow: 'hidden'
-      }}>
-        {/* Background Effects */}
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-          {/* Grid Pattern */}
-          <div style={{
+    <div style={{ direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
+      {/* ============ HERO ============ */}
+      <section
+        style={{
+          position: 'relative',
+          background: 'var(--bg-soft)',
+          borderBottom: '1px solid var(--border)',
+          padding: 'clamp(56px, 8vw, 80px) 0',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          className="dot-grid"
+          aria-hidden="true"
+          style={{
             position: 'absolute',
-            inset: 0,
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
-          }} />
-
-          {/* Glowing Orbs */}
-          <div style={{
-            position: 'absolute',
-            top: '10%',
-            right: isRTL ? 'auto' : '10%',
-            left: isRTL ? '10%' : 'auto',
-            width: '500px',
-            height: '500px',
-            background: 'radial-gradient(circle, rgba(96, 165, 250, 0.15) 0%, transparent 70%)',
-            filter: 'blur(80px)',
-            animation: 'pulse 8s ease-in-out infinite'
-          }} />
-          <div style={{
-            position: 'absolute',
-            bottom: '20%',
-            left: isRTL ? 'auto' : '5%',
-            right: isRTL ? '5%' : 'auto',
-            width: '400px',
-            height: '400px',
-            background: 'radial-gradient(circle, rgba(245, 166, 35, 0.1) 0%, transparent 70%)',
-            filter: 'blur(80px)',
-            animation: 'pulse 10s ease-in-out infinite'
-          }} />
-
-          {/* Floating Code */}
-          {codeSnippets.map((snippet, i) => (
-            <motion.span
-              key={i}
-              animate={{ y: [0, -20, 0], opacity: [0.1, 0.3, 0.1] }}
-              transition={{ duration: 5 + i, repeat: Infinity, ease: 'easeInOut' }}
-              style={{
-                position: 'absolute',
-                fontFamily: 'monospace',
-                fontSize: '12px',
-                color: i % 2 === 0 ? '#f5a623' : '#60a5fa',
-                top: `${10 + (i * 12)}%`,
-                left: isRTL ? 'auto' : `${5 + (i * 15)}%`,
-                right: isRTL ? `${5 + (i * 15)}%` : 'auto',
-                opacity: 0.2
-              }}
-            >
-              {snippet}
+            top: '-30px',
+            insetInlineEnd: '-40px',
+            width: '300px',
+            height: '300px',
+            opacity: 0.6,
+            maskImage: 'radial-gradient(circle at center, black, transparent 70%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, black, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div className="container-custom" style={{ position: 'relative', zIndex: 5 }}>
+          <motion.div variants={stagger} initial="hidden" animate="show" style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
+            <motion.span variants={fadeUp} className="eyebrow" style={{ display: 'inline-block', marginBottom: '16px' }}>
+              {isRTL ? 'تأسست في 2024 · قطر' : 'Founded 2024 · Qatar'}
             </motion.span>
-          ))}
-        </div>
-
-        <div className="container-custom" style={{ position: 'relative', zIndex: 10 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}
-          >
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '8px 20px',
-                background: 'rgba(245, 166, 35, 0.1)',
-                border: '1px solid rgba(245, 166, 35, 0.3)',
-                borderRadius: '50px',
-                marginBottom: '24px',
-                flexDirection: isRTL ? 'row-reverse' : 'row'
-              }}
-            >
-              <Code size={16} style={{ color: '#f5a623' }} />
-              <span style={{ color: '#f5a623', fontSize: '0.9rem', fontWeight: 500 }}>
-                {isRTL ? 'تأسست في 2024 في قطر' : 'Founded in 2024 in Qatar'}
-              </span>
-            </motion.div>
-
-            <h1 style={{
-              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-              fontWeight: 800,
-              color: 'white',
-              marginBottom: '24px',
-              lineHeight: 1.1
-            }}>
+            <motion.h1 variants={fadeUp} className="heading-1" style={{ marginBottom: '20px' }}>
               {t('about.title')}
-            </h1>
-
-            <p style={{
-              fontSize: '1.25rem',
-              color: 'rgba(255,255,255,0.6)',
-              lineHeight: 1.7
-            }}>
+            </motion.h1>
+            <motion.p variants={fadeUp} style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.25rem)', color: 'var(--muted)', lineHeight: 1.7 }}>
               {isRTL ? 'نبني مستقبل الحلول الرقمية، سطراً برمجياً تلو الآخر.' : 'Building the future of digital solutions, one line of code at a time.'}
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* Story Section */}
-      <section style={{
-        position: 'relative',
-        padding: '100px 0',
-        background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, transparent 100%)'
-      }}>
+      {/* ============ STORY ============ */}
+      <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container-custom">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '60px', alignItems: 'center' }} className="grid-2-about">
+          <div className="about-story-grid">
+            {/* Story text */}
             <motion.div
-              initial={{ opacity: 0, x: isRTL ? 30 : -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.55 }}
             >
-              {/* Decorative Code Block */}
-              <div style={{
-                background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '16px',
-                padding: '24px',
-                fontFamily: 'monospace',
-                position: 'relative',
-                overflow: 'hidden',
-                direction: 'ltr',
-                textAlign: 'left'
-              }}>
-                {/* Window dots */}
-                <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
-                  <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#ef4444' }} />
-                  <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#f5a623' }} />
-                  <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#22c55e' }} />
-                </div>
-
-                <div style={{ fontSize: '0.85rem', lineHeight: 2 }}>
-                  <div><span style={{ color: '#a855f7' }}>const</span> <span style={{ color: '#60a5fa' }}>shafrah</span> <span style={{ color: 'white' }}>=</span> <span style={{ color: '#f5a623' }}>{'{'}</span></div>
-                  <div style={{ paddingLeft: '20px' }}><span style={{ color: '#60a5fa' }}>name</span>: <span style={{ color: '#22c55e' }}>"Shafrah"</span>,</div>
-                  <div style={{ paddingLeft: '20px' }}><span style={{ color: '#60a5fa' }}>founded</span>: <span style={{ color: '#f5a623' }}>2024</span>,</div>
-                  <div style={{ paddingLeft: '20px' }}><span style={{ color: '#60a5fa' }}>location</span>: <span style={{ color: '#22c55e' }}>"Qatar"</span>,</div>
-                  <div style={{ paddingLeft: '20px' }}><span style={{ color: '#60a5fa' }}>team</span>: <span style={{ color: '#22c55e' }}>"10+ passionate devs"</span>,</div>
-                  <div style={{ paddingLeft: '20px' }}><span style={{ color: '#60a5fa' }}>mission</span>: <span style={{ color: '#22c55e' }}>"Digital Excellence"</span></div>
-                  <div><span style={{ color: '#f5a623' }}>{'}'}</span>;</div>
-                </div>
-
-                {/* Glow effect */}
-                <div style={{
-                  position: 'absolute',
-                  top: '-50%',
-                  right: '-50%',
-                  width: '200px',
-                  height: '200px',
-                  background: 'radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 70%)',
-                  filter: 'blur(40px)'
-                }} />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: isRTL ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <h2 style={{
-                fontSize: '2rem',
-                fontWeight: 700,
-                color: 'white',
-                marginBottom: '24px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                flexDirection: isRTL ? 'row-reverse' : 'row',
-                justifyContent: isRTL ? 'flex-end' : 'flex-start'
-              }}>
-                <span style={{ color: '#f5a623' }}>{'<'}</span>
+              <span className="eyebrow" style={{ display: 'inline-block', marginBottom: '14px' }}>
                 {isRTL ? 'قصتنا' : 'Our Story'}
-                <span style={{ color: '#f5a623' }}>{'/>'}</span>
-              </h2>
-
-              <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem', lineHeight: 1.9 }}>
+              </span>
+              <div style={{ color: 'var(--muted)', fontSize: '1.02rem', lineHeight: 1.85 }}>
                 {t('about.story').split('\n\n').map((paragraph, index) => (
-                  <p key={index} style={{ marginBottom: '20px' }}>
+                  <p key={index} style={{ marginBottom: '18px' }}>
                     {paragraph}
                   </p>
                 ))}
               </div>
             </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* Vision & Mission */}
-      <section style={{ padding: '100px 0', position: 'relative' }}>
-        <div className="container-custom">
-          <div style={{ display: 'grid', gap: '32px' }} className="grid-2">
-            {/* Vision Card */}
+            {/* At-a-glance facts card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              style={{
-                position: 'relative',
-                background: 'linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(96, 165, 250, 0.02) 100%)',
-                border: '1px solid rgba(96, 165, 250, 0.2)',
-                borderRadius: '24px',
-                padding: '40px',
-                overflow: 'hidden',
-                textAlign: isRTL ? 'right' : 'left'
-              }}
+              transition={{ duration: 0.55, delay: 0.1 }}
             >
-              <div style={{
-                position: 'absolute',
-                top: '-50px',
-                right: isRTL ? 'auto' : '-50px',
-                left: isRTL ? '-50px' : 'auto',
-                width: '200px',
-                height: '200px',
-                background: 'radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 70%)',
-                filter: 'blur(40px)'
-              }} />
-
-              <div style={{
-                width: '64px',
-                height: '64px',
-                background: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)',
-                borderRadius: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '24px',
-                boxShadow: '0 8px 32px rgba(96, 165, 250, 0.3)',
-                marginLeft: isRTL ? 'auto' : '0',
-                marginRight: isRTL ? '0' : 'auto'
-              }}>
-                <Target size={28} style={{ color: 'white' }} />
-              </div>
-
-              <h3 style={{
-                fontSize: '1.5rem',
-                fontWeight: 700,
-                color: 'white',
-                marginBottom: '16px'
-              }}>
-                {t('about.vision.title')}
-              </h3>
-              <p style={{
-                color: 'rgba(255,255,255,0.7)',
-                fontSize: '1rem',
-                lineHeight: 1.8
-              }}>
-                {t('about.vision.description')}
-              </p>
-            </motion.div>
-
-            {/* Mission Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              style={{
-                position: 'relative',
-                background: 'linear-gradient(135deg, rgba(245, 166, 35, 0.1) 0%, rgba(245, 166, 35, 0.02) 100%)',
-                border: '1px solid rgba(245, 166, 35, 0.2)',
-                borderRadius: '24px',
-                padding: '40px',
-                overflow: 'hidden',
-                textAlign: isRTL ? 'right' : 'left'
-              }}
-            >
-              <div style={{
-                position: 'absolute',
-                top: '-50px',
-                right: isRTL ? 'auto' : '-50px',
-                left: isRTL ? '-50px' : 'auto',
-                width: '200px',
-                height: '200px',
-                background: 'radial-gradient(circle, rgba(245, 166, 35, 0.2) 0%, transparent 70%)',
-                filter: 'blur(40px)'
-              }} />
-
-              <div style={{
-                width: '64px',
-                height: '64px',
-                background: 'linear-gradient(135deg, #f5a623 0%, #f59e0b 100%)',
-                borderRadius: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '24px',
-                boxShadow: '0 8px 32px rgba(245, 166, 35, 0.3)',
-                marginLeft: isRTL ? 'auto' : '0',
-                marginRight: isRTL ? '0' : 'auto'
-              }}>
-                <Compass size={28} style={{ color: 'white' }} />
-              </div>
-
-              <h3 style={{
-                fontSize: '1.5rem',
-                fontWeight: 700,
-                color: 'white',
-                marginBottom: '16px'
-              }}>
-                {t('about.mission.title')}
-              </h3>
-              <p style={{
-                color: 'rgba(255,255,255,0.7)',
-                fontSize: '1rem',
-                lineHeight: 1.8
-              }}>
-                {t('about.mission.description')}
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values Section */}
-      <section style={{
-        padding: '100px 0',
-        position: 'relative',
-        background: 'linear-gradient(180deg, transparent 0%, rgba(30, 41, 59, 0.3) 50%, transparent 100%)'
-      }}>
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            style={{ textAlign: 'center', marginBottom: '60px' }}
-          >
-            <h2 style={{
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 800,
-              color: 'white',
-              marginBottom: '16px'
-            }}>
-              <span style={{ color: '#60a5fa' }}>{'{ '}</span>
-              {t('about.values.title')}
-              <span style={{ color: '#60a5fa' }}>{' }'}</span>
-            </h2>
-            <p style={{
-              color: 'rgba(255,255,255,0.6)',
-              fontSize: '1.1rem',
-              maxWidth: '600px',
-              margin: '0 auto'
-            }}>
-              {isRTL ? 'المبادئ التي توجه كل ما نقوم به' : 'The principles that guide everything we do'}
-            </p>
-          </motion.div>
-
-          <div className="grid-4" style={{ display: 'grid', gap: '24px' }}>
-            {values.map((value, index) => (
-              <motion.div
-                key={value.key}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+              <div
                 style={{
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '20px',
+                  background: 'var(--bg-soft)',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-lg)',
                   padding: '32px',
-                  textAlign: 'center',
-                  transition: 'all 0.3s ease',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-8px)';
-                  e.currentTarget.style.borderColor = value.color;
-                  e.currentTarget.style.boxShadow = `0 20px 40px rgba(0,0,0,0.3)`;
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-                  e.currentTarget.style.boxShadow = 'none';
+                  position: 'sticky',
+                  top: '100px',
                 }}
               >
-                <div style={{
-                  width: '72px',
-                  height: '72px',
-                  background: `linear-gradient(135deg, ${value.color}20 0%, ${value.color}10 100%)`,
-                  border: `1px solid ${value.color}40`,
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 20px'
-                }}>
-                  <value.icon size={32} style={{ color: value.color }} />
-                </div>
-
-                <h3 style={{
-                  fontSize: '1.25rem',
-                  fontWeight: 600,
-                  color: 'white',
-                  marginBottom: '12px'
-                }}>
-                  {t(`about.values.${value.key}.title`)}
+                <h3 className="heading-3" style={{ marginBottom: '22px' }}>
+                  {isRTL ? 'لمحة سريعة' : 'At a glance'}
                 </h3>
-                <p style={{
-                  color: 'rgba(255,255,255,0.6)',
-                  fontSize: '0.95rem',
-                  lineHeight: 1.7
-                }}>
-                  {t(`about.values.${value.key}.description`)}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  {facts.map((fact, i) => (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: '44px',
+                          height: '44px',
+                          borderRadius: '12px',
+                          background: i % 2 === 1 ? 'rgba(245, 166, 35, 0.12)' : 'rgba(26, 106, 154, 0.09)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <fact.icon size={20} color={i % 2 === 1 ? '#d9901a' : '#1a6a9a'} />
+                      </span>
+                      <div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 500 }}>{fact.label}</div>
+                        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink)' }}>
+                          {fact.value}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ VISION & MISSION ============ */}
+      <section className="section" style={{ background: 'var(--bg-soft)' }}>
+        <div className="container-custom">
+          <motion.div className="grid-2-vm" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}>
+            {[
+              { icon: Target, k: 'vision', gold: false },
+              { icon: Compass, k: 'mission', gold: true },
+            ].map((card) => (
+              <motion.div
+                key={card.k}
+                variants={fadeUp}
+                className="card"
+                style={{ textAlign: isRTL ? 'right' : 'left', padding: '40px' }}
+              >
+                <div
+                  className="icon-box"
+                  style={{
+                    margin: 0,
+                    marginBottom: '22px',
+                    backgroundColor: card.gold ? 'rgba(245, 166, 35, 0.12)' : 'rgba(26, 106, 154, 0.09)',
+                  }}
+                >
+                  <card.icon size={26} color={card.gold ? '#d9901a' : '#1a6a9a'} aria-hidden="true" />
+                </div>
+                <h2 className="heading-3" style={{ fontSize: '1.5rem', marginBottom: '14px' }}>
+                  {t(`about.${card.k}.title`)}
+                </h2>
+                <p style={{ color: 'var(--muted)', fontSize: '1.02rem', lineHeight: 1.8 }}>
+                  {t(`about.${card.k}.description`)}
                 </p>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section style={{ padding: '80px 0' }}>
+      {/* ============ VALUES ============ */}
+      <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="section-header"
+          >
+            <h2 className="heading-2" style={{ marginBottom: '14px' }}>{t('about.values.title')}</h2>
+            <p style={{ color: 'var(--muted)', fontSize: '1.08rem' }}>
+              {isRTL ? 'المبادئ التي توجّه كل ما نقوم به' : 'The principles that guide everything we do'}
+            </p>
+          </motion.div>
+
+          <motion.div className="grid-4" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}>
+            {values.map((value, index) => {
+              const gold = index % 2 === 1;
+              return (
+                <motion.div key={value.key} variants={fadeUp} className="card" style={{ textAlign: isRTL ? 'right' : 'left' }}>
+                  <div
+                    className="icon-box"
+                    style={{
+                      margin: 0,
+                      marginBottom: '18px',
+                      backgroundColor: gold ? 'rgba(245, 166, 35, 0.12)' : 'rgba(26, 106, 154, 0.09)',
+                    }}
+                  >
+                    <value.icon size={24} color={gold ? '#d9901a' : '#1a6a9a'} aria-hidden="true" />
+                  </div>
+                  <h3 className="heading-3" style={{ fontSize: '1.18rem', marginBottom: '10px' }}>
+                    {t(`about.values.${value.key}.title`)}
+                  </h3>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.7 }}>
+                    {t(`about.values.${value.key}.description`)}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ============ CTA ============ */}
+      <section className="section" style={{ background: 'var(--bg)', paddingTop: 0 }}>
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
             style={{
-              background: 'linear-gradient(135deg, rgba(245, 166, 35, 0.1) 0%, rgba(96, 165, 250, 0.1) 100%)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: '24px',
-              padding: '60px 40px',
-              textAlign: 'center',
               position: 'relative',
-              overflow: 'hidden'
+              background: 'var(--deep)',
+              borderRadius: '24px',
+              padding: 'clamp(48px, 7vw, 80px) clamp(24px, 6vw, 72px)',
+              textAlign: 'center',
+              overflow: 'hidden',
             }}
           >
-            <div style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                               linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-              backgroundSize: '40px 40px'
-            }} />
-
-            <div style={{ position: 'relative', zIndex: 10 }}>
-              <Zap size={48} style={{ color: '#f5a623', marginBottom: '24px' }} />
-              <h2 style={{
-                fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
-                fontWeight: 700,
-                color: 'white',
-                marginBottom: '16px'
-              }}>
-                {isRTL ? 'هل أنت مستعد لبناء شيء مذهل؟' : 'Ready to Build Something Amazing?'}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)',
+                backgroundSize: '22px 22px',
+                maskImage: 'radial-gradient(circle at 80% 20%, black, transparent 60%)',
+                WebkitMaskImage: 'radial-gradient(circle at 80% 20%, black, transparent 60%)',
+                pointerEvents: 'none',
+              }}
+            />
+            <div style={{ position: 'relative', maxWidth: '560px', margin: '0 auto' }}>
+              <h2 className="heading-2" style={{ color: 'white', marginBottom: '16px' }}>
+                {isRTL ? 'هل أنت مستعد لبناء شيء مذهل؟' : 'Ready to build something amazing?'}
               </h2>
-              <p style={{
-                color: 'rgba(255,255,255,0.7)',
-                fontSize: '1.1rem',
-                marginBottom: '32px',
-                maxWidth: '500px',
-                margin: '0 auto 32px'
-              }}>
-                {isRTL ? 'دعنا نحول أفكارك إلى تميز رقمي معاً.' : "Let's transform your ideas into digital excellence together."}
+              <p style={{ color: 'rgba(255, 255, 255, 0.72)', marginBottom: '32px', fontSize: '1.06rem', lineHeight: 1.7 }}>
+                {isRTL ? 'دعنا نحوّل أفكارك إلى تميّز رقمي معاً.' : "Let's transform your ideas into digital excellence together."}
               </p>
-              <a
-                href="/contact"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '16px 40px',
-                  background: 'linear-gradient(135deg, #f5a623 0%, #fbbf24 100%)',
-                  color: '#0f172a',
-                  fontWeight: 600,
-                  fontSize: '1rem',
-                  borderRadius: '12px',
-                  textDecoration: 'none',
-                  boxShadow: '0 8px 32px rgba(245, 166, 35, 0.4)',
-                  transition: 'all 0.3s ease',
-                  flexDirection: isRTL ? 'row-reverse' : 'row'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = '0 12px 40px rgba(245, 166, 35, 0.5)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 8px 32px rgba(245, 166, 35, 0.4)';
-                }}
-              >
-                {isRTL ? 'ابدأ مشروعك' : 'Start Your Project'}
-                <Arrow size={18} />
-              </a>
+              <Link to="/contact" className="btn btn-accent">
+                {t('hero.cta1')}
+                <Arrow size={18} aria-hidden="true" />
+              </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
       <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.1); }
+        .about-story-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 40px;
+          align-items: start;
+        }
+        .grid-2-vm {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 24px;
         }
         @media (min-width: 768px) {
-          .grid-2-about {
-            grid-template-columns: 1fr 1fr !important;
+          .grid-2-vm {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+        @media (min-width: 1024px) {
+          .about-story-grid {
+            grid-template-columns: 1.5fr 1fr;
+            gap: 64px;
           }
         }
       `}</style>

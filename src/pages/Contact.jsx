@@ -1,8 +1,18 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle, AlertCircle, MessageSquare, Zap } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
+};
+
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
 
 const Contact = () => {
   const { t } = useTranslation();
@@ -52,591 +62,248 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    {
-      icon: Mail,
-      label: t('contact.info.email'),
-      value: 'info@shafrah.qa',
-      href: 'mailto:info@shafrah.qa',
-      color: '#f5a623'
-    },
-    {
-      icon: Phone,
-      label: t('contact.info.phone'),
-      value: '+974 5000 2048',
-      href: 'tel:+97450002048',
-      color: '#60a5fa'
-    },
-    {
-      icon: MapPin,
-      label: t('contact.info.address'),
-      value: isRTL ? 'الريان، الدوحة، قطر' : 'Al Rayyan, Doha, Qatar',
-      href: null,
-      color: '#10b981'
-    },
-    {
-      icon: Clock,
-      label: t('contact.info.hours'),
-      value: isRTL ? 'الأحد - الخميس، 09:00 - 16:00' : 'Sun - Thu, 09:00 - 16:00',
-      href: null,
-      color: '#a855f7'
-    },
+    { icon: Mail, label: t('contact.info.email'), value: 'info@shafrah.qa', href: 'mailto:info@shafrah.qa', ltr: true },
+    { icon: Phone, label: t('contact.info.phone'), value: '+974 5000 2048', href: 'tel:+97450002048', ltr: true },
+    { icon: MapPin, label: t('contact.info.address'), value: isRTL ? 'الريان، الدوحة، قطر' : 'Al Rayyan, Doha, Qatar', href: null },
+    { icon: Clock, label: t('contact.info.hours'), value: isRTL ? 'الأحد - الخميس، 09:00 - 16:00' : 'Sun - Thu, 09:00 - 16:00', href: null },
   ];
 
-  const codeSnippets = ['sendMessage()', 'connect()', 'submit()', 'email.send()'];
-
   return (
-    <div style={{ background: '#0f172a', minHeight: '100vh', direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
-      {/* Hero Section */}
-      <section style={{
-        position: 'relative',
-        paddingTop: '160px',
-        paddingBottom: '80px',
-        overflow: 'hidden'
-      }}>
-        {/* Background Effects */}
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-          <div style={{
+    <div style={{ direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
+      {/* ============ HERO ============ */}
+      <section
+        style={{
+          position: 'relative',
+          background: 'var(--bg-soft)',
+          borderBottom: '1px solid var(--border)',
+          padding: 'clamp(56px, 8vw, 80px) 0',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          className="dot-grid"
+          aria-hidden="true"
+          style={{
             position: 'absolute',
-            inset: 0,
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
-          }} />
-
-          <div style={{
-            position: 'absolute',
-            top: '10%',
-            right: isRTL ? 'auto' : '15%',
-            left: isRTL ? '15%' : 'auto',
-            width: '500px',
-            height: '500px',
-            background: 'radial-gradient(circle, rgba(245, 166, 35, 0.12) 0%, transparent 70%)',
-            filter: 'blur(80px)',
-            animation: 'pulse 8s ease-in-out infinite'
-          }} />
-          <div style={{
-            position: 'absolute',
-            bottom: '20%',
-            left: isRTL ? 'auto' : '10%',
-            right: isRTL ? '10%' : 'auto',
-            width: '400px',
-            height: '400px',
-            background: 'radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%)',
-            filter: 'blur(80px)',
-            animation: 'pulse 10s ease-in-out infinite'
-          }} />
-
-          {codeSnippets.map((snippet, i) => (
-            <motion.span
-              key={i}
-              animate={{ y: [0, -15, 0], opacity: [0.1, 0.25, 0.1] }}
-              transition={{ duration: 4 + i, repeat: Infinity, ease: 'easeInOut' }}
-              style={{
-                position: 'absolute',
-                fontFamily: 'monospace',
-                fontSize: '11px',
-                color: i % 2 === 0 ? '#f5a623' : '#60a5fa',
-                top: `${20 + (i * 15)}%`,
-                left: isRTL ? 'auto' : `${5 + (i * 20)}%`,
-                right: isRTL ? `${5 + (i * 20)}%` : 'auto',
-                opacity: 0.2
-              }}
-            >
-              {snippet}
+            top: '-30px',
+            insetInlineStart: '-40px',
+            width: '300px',
+            height: '300px',
+            opacity: 0.6,
+            maskImage: 'radial-gradient(circle at center, black, transparent 70%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, black, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div className="container-custom" style={{ position: 'relative', zIndex: 5 }}>
+          <motion.div variants={stagger} initial="hidden" animate="show" style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
+            <motion.span variants={fadeUp} className="eyebrow" style={{ display: 'inline-block', marginBottom: '16px' }}>
+              {isRTL ? 'تواصل معنا' : "Let's Connect"}
             </motion.span>
-          ))}
-        </div>
-
-        <div className="container-custom" style={{ position: 'relative', zIndex: 10 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '8px 20px',
-                background: 'rgba(245, 166, 35, 0.1)',
-                border: '1px solid rgba(245, 166, 35, 0.3)',
-                borderRadius: '50px',
-                marginBottom: '24px',
-                flexDirection: isRTL ? 'row-reverse' : 'row'
-              }}
-            >
-              <MessageSquare size={16} style={{ color: '#f5a623' }} />
-              <span style={{ color: '#f5a623', fontSize: '0.9rem', fontWeight: 500 }}>
-                {isRTL ? 'تواصل معنا' : "Let's Connect"}
-              </span>
-            </motion.div>
-
-            <h1 style={{
-              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-              fontWeight: 800,
-              color: 'white',
-              marginBottom: '24px',
-              lineHeight: 1.1
-            }}>
+            <motion.h1 variants={fadeUp} className="heading-1" style={{ marginBottom: '20px' }}>
               {t('contact.title')}
-            </h1>
-            <p style={{
-              fontSize: '1.25rem',
-              color: 'rgba(255,255,255,0.6)',
-              lineHeight: 1.7
-            }}>
+            </motion.h1>
+            <motion.p variants={fadeUp} style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.25rem)', color: 'var(--muted)', lineHeight: 1.7 }}>
               {t('contact.intro')}
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section style={{ padding: '40px 0 100px' }}>
+      {/* ============ CONTACT ============ */}
+      <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container-custom">
-          <div className="grid-2-contact" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '60px' }}>
-            {/* Contact Info */}
+          <div className="contact-grid">
+            {/* ---- Info column ---- */}
             <motion.div
-              initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <h2 style={{
-                fontSize: '1.5rem',
-                fontWeight: 700,
-                color: 'white',
-                marginBottom: '32px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                flexDirection: isRTL ? 'row-reverse' : 'row',
-                justifyContent: isRTL ? 'flex-end' : 'flex-start'
-              }}>
-                <span style={{ color: '#60a5fa' }}>{'<'}</span>
-                {isRTL ? 'معلومات التواصل' : 'Contact Info'}
-                <span style={{ color: '#60a5fa' }}>{'/>'}</span>
+              <h2 className="heading-3" style={{ fontSize: '1.4rem', marginBottom: '24px' }}>
+                {isRTL ? 'معلومات التواصل' : 'Contact information'}
               </h2>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                {contactInfo.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '16px',
-                      padding: '20px',
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      borderRadius: '16px',
-                      transition: 'all 0.3s ease',
-                      flexDirection: isRTL ? 'row-reverse' : 'row'
-                    }}
-                    onMouseOver={(e) => {
-                      e.currentTarget.style.borderColor = item.color;
-                      e.currentTarget.style.transform = isRTL ? 'translateX(-8px)' : 'translateX(8px)';
-                    }}
-                    onMouseOut={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-                      e.currentTarget.style.transform = 'translateX(0)';
-                    }}
-                  >
-                    <div style={{
-                      width: '52px',
-                      height: '52px',
-                      background: `${item.color}15`,
-                      border: `1px solid ${item.color}30`,
-                      borderRadius: '14px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}>
-                      <item.icon size={24} style={{ color: item.color }} />
-                    </div>
-                    <div style={{ textAlign: isRTL ? 'right' : 'left' }}>
-                      <p style={{
-                        color: 'rgba(255,255,255,0.5)',
-                        fontSize: '0.85rem',
-                        marginBottom: '4px'
-                      }}>
-                        {item.label}
-                      </p>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          style={{
-                            color: 'white',
-                            fontSize: '1.05rem',
-                            fontWeight: 500,
-                            textDecoration: 'none',
-                            transition: 'color 0.3s ease'
-                          }}
-                          onMouseOver={(e) => e.currentTarget.style.color = item.color}
-                          onMouseOut={(e) => e.currentTarget.style.color = 'white'}
-                        >
-                          <span dir="ltr">{item.value}</span>
-                        </a>
-                      ) : (
-                        <p style={{ color: 'white', fontSize: '1.05rem', fontWeight: 500 }}>
-                          <span dir="ltr">{item.value}</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                {contactInfo.map((item, index) => {
+                  const gold = index % 2 === 1;
+                  const inner = (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: '48px',
+                          height: '48px',
+                          borderRadius: '12px',
+                          background: gold ? 'rgba(245, 166, 35, 0.12)' : 'rgba(26, 106, 154, 0.09)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <item.icon size={22} color={gold ? '#d9901a' : '#1a6a9a'} />
+                      </span>
+                      <div style={{ textAlign: isRTL ? 'right' : 'left' }}>
+                        <p style={{ color: 'var(--muted)', fontSize: '0.82rem', marginBottom: '3px', fontWeight: 500 }}>{item.label}</p>
+                        <p style={{ color: 'var(--ink)', fontSize: '1.02rem', fontWeight: 600 }}>
+                          <span dir={item.ltr ? 'ltr' : undefined}>{item.value}</span>
                         </p>
-                      )}
+                      </div>
+                    </>
+                  );
+                  const baseStyle = {
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '16px',
+                    padding: '18px',
+                    background: 'white',
+                    border: '1px solid var(--border)',
+                    borderRadius: '14px',
+                    boxShadow: 'var(--shadow-xs)',
+                    textDecoration: 'none',
+                  };
+                  return item.href ? (
+                    <a key={index} href={item.href} className="contact-info-card" style={baseStyle}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <div key={index} className="contact-info-card" style={baseStyle}>
+                      {inner}
                     </div>
-                  </motion.div>
-                ))}
+                  );
+                })}
               </div>
 
-              {/* Map placeholder */}
-              <div style={{
-                marginTop: '32px',
-                height: '200px',
-                background: 'linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(245, 166, 35, 0.1) 100%)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                position: 'relative',
-                overflow: 'hidden'
-              }}>
-                <div style={{
-                  position: 'absolute',
-                  inset: 0,
-                  backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                                   linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-                  backgroundSize: '30px 30px'
-                }} />
-                <div style={{ textAlign: 'center', position: 'relative', zIndex: 10 }}>
-                  <MapPin size={36} style={{ color: '#f5a623', marginBottom: '12px' }} />
-                  <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.95rem' }}>
+              {/* Location panel */}
+              <div
+                style={{
+                  marginTop: '24px',
+                  padding: '28px',
+                  borderRadius: '16px',
+                  background: 'var(--bg-soft)',
+                  border: '1px solid var(--border)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '16px',
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: '12px',
+                    background: 'rgba(26, 106, 154, 0.09)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <MapPin size={22} color="#1a6a9a" />
+                </span>
+                <div>
+                  <p style={{ color: 'var(--ink)', fontWeight: 600, marginBottom: '2px' }}>
+                    {isRTL ? 'مقرنا' : 'Our location'}
+                  </p>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>
                     {isRTL ? 'الريان، الدوحة، قطر' : 'Al Rayyan, Doha, Qatar'}
                   </p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Contact Form */}
+            {/* ---- Form column ---- */}
             <motion.div
-              initial={{ opacity: 0, x: isRTL ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <div style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: '24px',
-                padding: '40px',
-                position: 'relative',
-                overflow: 'hidden'
-              }}>
-                {/* Decorative corner glow */}
-                <div style={{
-                  position: 'absolute',
-                  top: '-50px',
-                  right: isRTL ? 'auto' : '-50px',
-                  left: isRTL ? '-50px' : 'auto',
-                  width: '200px',
-                  height: '200px',
-                  background: 'radial-gradient(circle, rgba(245, 166, 35, 0.15) 0%, transparent 70%)',
-                  filter: 'blur(40px)'
-                }} />
+              <div
+                style={{
+                  background: 'white',
+                  border: '1px solid var(--border)',
+                  borderRadius: 'var(--radius-lg)',
+                  padding: 'clamp(28px, 4vw, 40px)',
+                  boxShadow: 'var(--shadow-soft)',
+                }}
+              >
+                <h2 className="heading-3" style={{ fontSize: '1.4rem', marginBottom: '26px' }}>
+                  {isRTL ? 'أرسل لنا رسالة' : 'Send us a message'}
+                </h2>
 
-                <div style={{ position: 'relative', zIndex: 10 }}>
-                  <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    marginBottom: '32px',
-                    flexDirection: isRTL ? 'row-reverse' : 'row',
-                    justifyContent: isRTL ? 'flex-end' : 'flex-start'
-                  }}>
-                    <Zap size={24} style={{ color: '#f5a623' }} />
-                    <h2 style={{
-                      fontSize: '1.5rem',
-                      fontWeight: 700,
-                      color: 'white'
-                    }}>
-                      {isRTL ? 'أرسل لنا رسالة' : 'Send us a message'}
-                    </h2>
+                <form onSubmit={handleSubmit}>
+                  <div className="form-grid">
+                    <div className="form-field">
+                      <label htmlFor="cf-name" className="form-label">{t('contact.form.name')}</label>
+                      <input id="cf-name" type="text" name="name" value={formData.name} onChange={handleChange} required className="form-input" style={{ textAlign: isRTL ? 'right' : 'left' }} />
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="cf-email" className="form-label">{t('contact.form.email')}</label>
+                      <input id="cf-email" type="email" name="email" value={formData.email} onChange={handleChange} required dir="ltr" className="form-input" style={{ textAlign: isRTL ? 'right' : 'left' }} />
+                    </div>
                   </div>
 
-                  <form onSubmit={handleSubmit}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }} className="form-grid">
-                      <div>
-                        <label style={{
-                          display: 'block',
-                          color: 'rgba(255,255,255,0.7)',
-                          fontSize: '0.9rem',
-                          marginBottom: '8px',
-                          fontWeight: 500
-                        }}>
-                          {t('contact.form.name')}
-                        </label>
-                        <input
-                          type="text"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleChange}
-                          required
-                          style={{
-                            width: '100%',
-                            padding: '14px 16px',
-                            background: 'rgba(255,255,255,0.05)',
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            borderRadius: '12px',
-                            color: 'white',
-                            fontSize: '1rem',
-                            outline: 'none',
-                            transition: 'all 0.3s ease',
-                            textAlign: isRTL ? 'right' : 'left'
-                          }}
-                          onFocus={(e) => {
-                            e.target.style.borderColor = '#f5a623';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(245, 166, 35, 0.1)';
-                          }}
-                          onBlur={(e) => {
-                            e.target.style.borderColor = 'rgba(255,255,255,0.1)';
-                            e.target.style.boxShadow = 'none';
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <label style={{
-                          display: 'block',
-                          color: 'rgba(255,255,255,0.7)',
-                          fontSize: '0.9rem',
-                          marginBottom: '8px',
-                          fontWeight: 500
-                        }}>
-                          {t('contact.form.email')}
-                        </label>
-                        <input
-                          type="email"
-                          name="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          required
-                          style={{
-                            width: '100%',
-                            padding: '14px 16px',
-                            background: 'rgba(255,255,255,0.05)',
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            borderRadius: '12px',
-                            color: 'white',
-                            fontSize: '1rem',
-                            outline: 'none',
-                            transition: 'all 0.3s ease',
-                            textAlign: isRTL ? 'right' : 'left'
-                          }}
-                          onFocus={(e) => {
-                            e.target.style.borderColor = '#f5a623';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(245, 166, 35, 0.1)';
-                          }}
-                          onBlur={(e) => {
-                            e.target.style.borderColor = 'rgba(255,255,255,0.1)';
-                            e.target.style.boxShadow = 'none';
-                          }}
-                        />
-                      </div>
+                  <div className="form-grid">
+                    <div className="form-field">
+                      <label htmlFor="cf-phone" className="form-label">{t('contact.form.phone')}</label>
+                      <input id="cf-phone" type="tel" name="phone" value={formData.phone} onChange={handleChange} dir="ltr" className="form-input" style={{ textAlign: isRTL ? 'right' : 'left' }} />
                     </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }} className="form-grid">
-                      <div>
-                        <label style={{
-                          display: 'block',
-                          color: 'rgba(255,255,255,0.7)',
-                          fontSize: '0.9rem',
-                          marginBottom: '8px',
-                          fontWeight: 500
-                        }}>
-                          {t('contact.form.phone')}
-                        </label>
-                        <input
-                          type="tel"
-                          name="phone"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          style={{
-                            width: '100%',
-                            padding: '14px 16px',
-                            background: 'rgba(255,255,255,0.05)',
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            borderRadius: '12px',
-                            color: 'white',
-                            fontSize: '1rem',
-                            outline: 'none',
-                            transition: 'all 0.3s ease',
-                            textAlign: isRTL ? 'right' : 'left'
-                          }}
-                          onFocus={(e) => {
-                            e.target.style.borderColor = '#f5a623';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(245, 166, 35, 0.1)';
-                          }}
-                          onBlur={(e) => {
-                            e.target.style.borderColor = 'rgba(255,255,255,0.1)';
-                            e.target.style.boxShadow = 'none';
-                          }}
-                        />
-                      </div>
-                      <div>
-                        <label style={{
-                          display: 'block',
-                          color: 'rgba(255,255,255,0.7)',
-                          fontSize: '0.9rem',
-                          marginBottom: '8px',
-                          fontWeight: 500
-                        }}>
-                          {t('contact.form.subject')}
-                        </label>
-                        <input
-                          type="text"
-                          name="subject"
-                          value={formData.subject}
-                          onChange={handleChange}
-                          required
-                          style={{
-                            width: '100%',
-                            padding: '14px 16px',
-                            background: 'rgba(255,255,255,0.05)',
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            borderRadius: '12px',
-                            color: 'white',
-                            fontSize: '1rem',
-                            outline: 'none',
-                            transition: 'all 0.3s ease',
-                            textAlign: isRTL ? 'right' : 'left'
-                          }}
-                          onFocus={(e) => {
-                            e.target.style.borderColor = '#f5a623';
-                            e.target.style.boxShadow = '0 0 0 3px rgba(245, 166, 35, 0.1)';
-                          }}
-                          onBlur={(e) => {
-                            e.target.style.borderColor = 'rgba(255,255,255,0.1)';
-                            e.target.style.boxShadow = 'none';
-                          }}
-                        />
-                      </div>
+                    <div className="form-field">
+                      <label htmlFor="cf-subject" className="form-label">{t('contact.form.subject')}</label>
+                      <input id="cf-subject" type="text" name="subject" value={formData.subject} onChange={handleChange} required className="form-input" style={{ textAlign: isRTL ? 'right' : 'left' }} />
                     </div>
+                  </div>
 
-                    <div style={{ marginBottom: '24px' }}>
-                      <label style={{
-                        display: 'block',
-                        color: 'rgba(255,255,255,0.7)',
-                        fontSize: '0.9rem',
-                        marginBottom: '8px',
-                        fontWeight: 500
-                      }}>
-                        {t('contact.form.message')}
-                      </label>
-                      <textarea
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        required
-                        rows={5}
-                        style={{
-                          width: '100%',
-                          padding: '14px 16px',
-                          background: 'rgba(255,255,255,0.05)',
-                          border: '1px solid rgba(255,255,255,0.1)',
-                          borderRadius: '12px',
-                          color: 'white',
-                          fontSize: '1rem',
-                          outline: 'none',
-                          resize: 'none',
-                          transition: 'all 0.3s ease',
-                          textAlign: isRTL ? 'right' : 'left'
-                        }}
-                        onFocus={(e) => {
-                          e.target.style.borderColor = '#f5a623';
-                          e.target.style.boxShadow = '0 0 0 3px rgba(245, 166, 35, 0.1)';
-                        }}
-                        onBlur={(e) => {
-                          e.target.style.borderColor = 'rgba(255,255,255,0.1)';
-                          e.target.style.boxShadow = 'none';
-                        }}
-                      />
-                    </div>
+                  <div className="form-field" style={{ marginBottom: '22px' }}>
+                    <label htmlFor="cf-message" className="form-label">{t('contact.form.message')}</label>
+                    <textarea id="cf-message" name="message" value={formData.message} onChange={handleChange} required rows={5} className="form-input form-textarea" style={{ textAlign: isRTL ? 'right' : 'left' }} />
+                  </div>
 
-                    {status.message && (
-                      <div style={{
+                  {status.message && (
+                    <div
+                      role="status"
+                      style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: '12px',
-                        padding: '16px',
+                        padding: '14px 16px',
                         borderRadius: '12px',
-                        marginBottom: '24px',
-                        background: status.type === 'success' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)',
-                        border: `1px solid ${status.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
-                        flexDirection: isRTL ? 'row-reverse' : 'row'
-                      }}>
-                        {status.type === 'success' ? (
-                          <CheckCircle size={20} style={{ color: '#10b981' }} />
-                        ) : (
-                          <AlertCircle size={20} style={{ color: '#ef4444' }} />
-                        )}
-                        <span style={{ color: status.type === 'success' ? '#10b981' : '#ef4444' }}>
-                          {status.message}
-                        </span>
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      style={{
-                        width: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '10px',
-                        padding: '16px 32px',
-                        background: 'linear-gradient(135deg, #f5a623 0%, #fbbf24 100%)',
-                        color: '#0f172a',
-                        fontWeight: 600,
-                        fontSize: '1rem',
-                        border: 'none',
-                        borderRadius: '12px',
-                        cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                        opacity: isSubmitting ? 0.7 : 1,
-                        boxShadow: '0 8px 32px rgba(245, 166, 35, 0.4)',
-                        transition: 'all 0.3s ease',
-                        flexDirection: isRTL ? 'row-reverse' : 'row'
-                      }}
-                      onMouseOver={(e) => {
-                        if (!isSubmitting) {
-                          e.currentTarget.style.transform = 'translateY(-2px)';
-                          e.currentTarget.style.boxShadow = '0 12px 40px rgba(245, 166, 35, 0.5)';
-                        }
-                      }}
-                      onMouseOut={(e) => {
-                        e.currentTarget.style.transform = 'translateY(0)';
-                        e.currentTarget.style.boxShadow = '0 8px 32px rgba(245, 166, 35, 0.4)';
+                        marginBottom: '22px',
+                        background: status.type === 'success' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(225, 88, 78, 0.1)',
+                        border: `1px solid ${status.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(225, 88, 78, 0.3)'}`,
                       }}
                     >
-                      {isSubmitting ? (
-                        <span>{t('contact.form.sending')}</span>
+                      {status.type === 'success' ? (
+                        <CheckCircle size={20} style={{ color: '#10b981', flexShrink: 0 }} />
                       ) : (
-                        <>
-                          <span>{t('contact.form.send')}</span>
-                          <Send size={18} />
-                        </>
+                        <AlertCircle size={20} style={{ color: '#e1584e', flexShrink: 0 }} />
                       )}
-                    </button>
-                  </form>
-                </div>
+                      <span style={{ color: status.type === 'success' ? '#0f8a64' : '#c4423a', fontSize: '0.95rem' }}>
+                        {status.message}
+                      </span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn btn-accent"
+                    style={{ width: '100%', cursor: isSubmitting ? 'not-allowed' : 'pointer', opacity: isSubmitting ? 0.7 : 1 }}
+                  >
+                    {isSubmitting ? (
+                      <span>{t('contact.form.sending')}</span>
+                    ) : (
+                      <>
+                        <span>{t('contact.form.send')}</span>
+                        <Send size={18} aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                </form>
               </div>
             </motion.div>
           </div>
@@ -644,18 +311,70 @@ const Contact = () => {
       </section>
 
       <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.1); }
+        .contact-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 40px;
+          align-items: start;
+        }
+        .contact-info-card {
+          transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .contact-info-card:hover {
+          border-color: rgba(26, 106, 154, 0.32);
+          box-shadow: var(--shadow-soft);
+        }
+        .form-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .form-field {
+          margin-bottom: 16px;
+        }
+        .form-label {
+          display: block;
+          color: var(--ink-soft);
+          font-size: 0.88rem;
+          margin-bottom: 7px;
+          font-weight: 600;
+        }
+        .form-input {
+          width: 100%;
+          padding: 13px 15px;
+          background: var(--bg-soft);
+          border: 1.5px solid var(--border);
+          border-radius: 10px;
+          color: var(--ink);
+          font-size: 1rem;
+          font-family: var(--font-body);
+          outline: none;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        [dir='rtl'] .form-input {
+          font-family: "Cairo", sans-serif;
+        }
+        .form-input::placeholder {
+          color: var(--muted);
+        }
+        .form-input:focus {
+          background: #fff;
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px rgba(26, 106, 154, 0.12);
+        }
+        .form-textarea {
+          resize: vertical;
+          min-height: 130px;
         }
         @media (min-width: 1024px) {
-          .grid-2-contact {
-            grid-template-columns: 1fr 1.2fr !important;
+          .contact-grid {
+            grid-template-columns: 1fr 1.2fr;
+            gap: 56px;
           }
         }
-        @media (max-width: 640px) {
+        @media (max-width: 560px) {
           .form-grid {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: 1fr;
           }
         }
       `}</style>

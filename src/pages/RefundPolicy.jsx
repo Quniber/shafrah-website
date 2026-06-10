@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { RefreshCcw } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 
 const RefundPolicy = () => {
@@ -60,147 +59,47 @@ const RefundPolicy = () => {
       ];
 
   return (
-    <div style={{
-      background: '#0f172a',
-      minHeight: '100vh',
-      direction: isRTL ? 'rtl' : 'ltr',
-      textAlign: isRTL ? 'right' : 'left'
-    }}>
-      <section style={{ position: 'relative', paddingTop: '160px', paddingBottom: '80px', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
-          }} />
-          <div style={{
-            position: 'absolute',
-            top: '10%',
-            right: isRTL ? 'auto' : '5%',
-            left: isRTL ? '5%' : 'auto',
-            width: '400px',
-            height: '400px',
-            background: 'radial-gradient(circle, rgba(245, 166, 35, 0.12) 0%, transparent 70%)',
-            filter: 'blur(80px)'
-          }} />
-        </div>
-
-        <div className="container-custom" style={{ position: 'relative', zIndex: 10, maxWidth: '900px' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '8px 20px',
-              background: 'rgba(245, 166, 35, 0.1)',
-              border: '1px solid rgba(245, 166, 35, 0.3)',
-              borderRadius: '50px',
-              marginBottom: '24px',
-              flexDirection: isRTL ? 'row-reverse' : 'row'
-            }}
-          >
-            <RefreshCcw size={14} style={{ color: '#f5a623' }} />
-            <span style={{ color: '#f5a623', fontSize: '0.85rem', fontFamily: 'monospace' }}>
-              {isRTL ? 'السياسة // الاسترداد' : 'policy // refund'}
-            </span>
+    <div style={{ direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
+      {/* Header band */}
+      <section style={{ background: 'var(--bg-soft)', borderBottom: '1px solid var(--border)', padding: '64px 0 48px' }}>
+        <div className="container-custom" style={{ maxWidth: '860px' }}>
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <span className="eyebrow" style={{ marginBottom: '14px', display: 'inline-block' }}>{isRTL ? 'السياسة' : 'Policy'}</span>
+            <h1 className="heading-1" style={{ marginBottom: '14px' }}>{isRTL ? 'سياسة الاسترداد' : 'Refund Policy'}</h1>
+            <p style={{ color: 'var(--muted)', fontSize: '1.02rem', lineHeight: 1.7 }}>
+              {isRTL
+                ? 'آخر تحديث: أبريل 2026. نرجو قراءة هذه السياسة بعناية قبل التعاقد على أي من خدماتنا.'
+                : 'Last updated: April 2026. Please read this policy carefully before engaging our services.'}
+            </p>
           </motion.div>
+        </div>
+      </section>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            style={{
-              fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
-              fontWeight: 800,
-              color: 'white',
-              lineHeight: 1.15,
-              marginBottom: '16px'
-            }}
-          >
-            {isRTL ? 'سياسة الاسترداد' : 'Refund Policy'}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{
-              color: 'rgba(255,255,255,0.6)',
-              fontSize: '1.05rem',
-              lineHeight: 1.8,
-              marginBottom: '48px'
-            }}
-          >
-            {isRTL
-              ? 'آخر تحديث: أبريل 2026. نرجو قراءة هذه السياسة بعناية قبل التعاقد على أي من خدماتنا.'
-              : 'Last updated: April 2026. Please read this policy carefully before engaging our services.'}
-          </motion.p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      {/* Sections */}
+      <section style={{ padding: '56px 0 72px' }}>
+        <div className="container-custom" style={{ maxWidth: '860px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {sections.map((section, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                style={{
-                  padding: '28px',
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '16px'
-                }}
+                transition={{ duration: 0.45, delay: i * 0.04 }}
+                style={{ padding: '26px 28px', background: 'white', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xs)' }}
               >
-                <h2 style={{
-                  fontSize: '1.25rem',
-                  fontWeight: 700,
-                  color: 'white',
-                  marginBottom: '12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  flexDirection: isRTL ? 'row-reverse' : 'row',
-                  justifyContent: isRTL ? 'flex-end' : 'flex-start'
-                }}>
-                  <span style={{ color: '#f5a623', fontFamily: 'monospace' }}>{String(i + 1).padStart(2, '0')}.</span>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.18rem', fontWeight: 700, color: 'var(--ink)', marginBottom: '10px', display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+                  <span style={{ color: 'var(--primary)', fontVariantNumeric: 'tabular-nums', fontSize: '0.95rem' }}>{String(i + 1).padStart(2, '0')}</span>
                   {section.title}
                 </h2>
-                <p style={{
-                  color: 'rgba(255,255,255,0.7)',
-                  fontSize: '0.98rem',
-                  lineHeight: 1.85,
-                  margin: 0
-                }}>
-                  {section.body}
-                </p>
+                <p style={{ color: 'var(--muted)', fontSize: '0.98rem', lineHeight: 1.85, margin: 0 }}>{section.body}</p>
               </motion.div>
             ))}
           </div>
 
-          <div style={{
-            marginTop: '48px',
-            padding: '24px',
-            background: 'rgba(96, 165, 250, 0.06)',
-            border: '1px solid rgba(96, 165, 250, 0.2)',
-            borderRadius: '16px',
-            color: 'rgba(255,255,255,0.75)',
-            fontSize: '0.95rem',
-            lineHeight: 1.8
-          }}>
-            {isRTL
-              ? 'للاستفسارات المتعلقة بهذه السياسة، تواصل معنا عبر '
-              : 'For questions about this policy, contact us at '}
-            <a
-              href="mailto:info@shafrah.qa"
-              style={{ color: '#60a5fa', textDecoration: 'none', fontWeight: 600 }}
-            >
-              info@shafrah.qa
-            </a>
-            .
+          <div style={{ marginTop: '32px', padding: '22px 24px', background: 'rgba(26, 106, 154, 0.06)', border: '1px solid rgba(26, 106, 154, 0.2)', borderRadius: 'var(--radius)', color: 'var(--ink-soft)', fontSize: '0.95rem', lineHeight: 1.8 }}>
+            {isRTL ? 'للاستفسارات المتعلقة بهذه السياسة، تواصل معنا عبر ' : 'For questions about this policy, contact us at '}
+            <a href="mailto:info@shafrah.qa" style={{ color: 'var(--primary)', textDecoration: 'none', fontWeight: 700 }} dir="ltr">info@shafrah.qa</a>.
           </div>
         </div>
       </section>

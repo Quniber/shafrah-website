@@ -1,8 +1,19 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from '../components/common/LangLink';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, Smartphone, Code, Palette, Search, FileText, PenTool, Settings, TestTube, Rocket, Check, ArrowRight, ArrowLeft, ChevronDown, HelpCircle } from 'lucide-react';
+import { Globe, Smartphone, Code, Palette, Search, FileText, PenTool, Settings, TestTube, Rocket, Check, ArrowRight, ArrowLeft, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
+};
+
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
 
 const Services = () => {
   const { t } = useTranslation();
@@ -54,621 +65,370 @@ const Services = () => {
   ];
 
   const services = [
-    {
-      icon: Globe,
-      key: 'web',
-      color: '#60a5fa',
-      gradient: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)'
-    },
-    {
-      icon: Smartphone,
-      key: 'mobile',
-      color: '#10b981',
-      gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-    },
-    {
-      icon: Code,
-      key: 'software',
-      color: '#a855f7',
-      gradient: 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)'
-    },
-    {
-      icon: Palette,
-      key: 'design',
-      color: '#f5a623',
-      gradient: 'linear-gradient(135deg, #f5a623 0%, #f59e0b 100%)'
-    },
+    { icon: Globe, key: 'web' },
+    { icon: Smartphone, key: 'mobile' },
+    { icon: Code, key: 'software' },
+    { icon: Palette, key: 'design' },
   ];
 
   const processSteps = [
-    { icon: Search, key: 'step1', number: '01', color: '#60a5fa' },
-    { icon: FileText, key: 'step2', number: '02', color: '#f5a623' },
-    { icon: PenTool, key: 'step3', number: '03', color: '#10b981' },
-    { icon: Settings, key: 'step4', number: '04', color: '#a855f7' },
-    { icon: TestTube, key: 'step5', number: '05', color: '#ef4444' },
-    { icon: Rocket, key: 'step6', number: '06', color: '#f5a623' },
+    { icon: Search, key: 'step1', number: '01' },
+    { icon: FileText, key: 'step2', number: '02' },
+    { icon: PenTool, key: 'step3', number: '03' },
+    { icon: Settings, key: 'step4', number: '04' },
+    { icon: TestTube, key: 'step5', number: '05' },
+    { icon: Rocket, key: 'step6', number: '06' },
   ];
 
-  const codeSnippets = ['npm install', 'git commit', 'flutter build', 'react-native', 'swift', 'kotlin'];
-
   return (
-    <div style={{ background: '#0f172a', minHeight: '100vh', direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
-      {/* Hero Section */}
-      <section style={{
-        position: 'relative',
-        paddingTop: '160px',
-        paddingBottom: '100px',
-        overflow: 'hidden'
-      }}>
-        {/* Background Effects */}
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-          <div style={{
+    <div style={{ direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}>
+      {/* ============ HERO ============ */}
+      <section
+        style={{
+          position: 'relative',
+          background: 'var(--bg-soft)',
+          borderBottom: '1px solid var(--border)',
+          padding: 'clamp(56px, 8vw, 80px) 0',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          className="dot-grid"
+          aria-hidden="true"
+          style={{
             position: 'absolute',
-            inset: 0,
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                             linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
-          }} />
-
-          <div style={{
-            position: 'absolute',
-            top: '5%',
-            left: isRTL ? 'auto' : '10%',
-            right: isRTL ? '10%' : 'auto',
-            width: '500px',
-            height: '500px',
-            background: 'radial-gradient(circle, rgba(96, 165, 250, 0.15) 0%, transparent 70%)',
-            filter: 'blur(80px)',
-            animation: 'pulse 8s ease-in-out infinite'
-          }} />
-          <div style={{
-            position: 'absolute',
-            bottom: '10%',
-            right: isRTL ? 'auto' : '5%',
-            left: isRTL ? '5%' : 'auto',
-            width: '400px',
-            height: '400px',
-            background: 'radial-gradient(circle, rgba(245, 166, 35, 0.1) 0%, transparent 70%)',
-            filter: 'blur(80px)',
-            animation: 'pulse 10s ease-in-out infinite'
-          }} />
-
-          {codeSnippets.map((snippet, i) => (
-            <motion.span
-              key={i}
-              animate={{ y: [0, -15, 0], opacity: [0.1, 0.25, 0.1] }}
-              transition={{ duration: 4 + i, repeat: Infinity, ease: 'easeInOut' }}
-              style={{
-                position: 'absolute',
-                fontFamily: 'monospace',
-                fontSize: '11px',
-                color: i % 2 === 0 ? '#f5a623' : '#60a5fa',
-                top: `${15 + (i * 12)}%`,
-                right: isRTL ? 'auto' : `${5 + (i * 12)}%`,
-                left: isRTL ? `${5 + (i * 12)}%` : 'auto',
-                opacity: 0.2
-              }}
-            >
-              $ {snippet}
+            top: '-30px',
+            insetInlineStart: '-40px',
+            width: '300px',
+            height: '300px',
+            opacity: 0.6,
+            maskImage: 'radial-gradient(circle at center, black, transparent 70%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, black, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div className="container-custom" style={{ position: 'relative', zIndex: 5 }}>
+          <motion.div variants={stagger} initial="hidden" animate="show" style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto' }}>
+            <motion.span variants={fadeUp} className="eyebrow" style={{ display: 'inline-block', marginBottom: '16px' }}>
+              {t('services.subtitle')}
             </motion.span>
-          ))}
-        </div>
-
-        <div className="container-custom" style={{ position: 'relative', zIndex: 10 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '8px 20px',
-                background: 'rgba(96, 165, 250, 0.1)',
-                border: '1px solid rgba(96, 165, 250, 0.3)',
-                borderRadius: '50px',
-                marginBottom: '24px',
-                flexDirection: isRTL ? 'row-reverse' : 'row'
-              }}
-            >
-              <Code size={16} style={{ color: '#60a5fa' }} />
-              <span style={{ color: '#60a5fa', fontSize: '0.9rem', fontWeight: 500 }}>
-                {isRTL ? 'خدمات تطوير متكاملة' : 'Full-Stack Development Services'}
-              </span>
-            </motion.div>
-
-            <h1 style={{
-              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-              fontWeight: 800,
-              color: 'white',
-              marginBottom: '24px',
-              lineHeight: 1.1
-            }}>
+            <motion.h1 variants={fadeUp} className="heading-1" style={{ marginBottom: '20px' }}>
               {t('services.title')}
-            </h1>
-            <p style={{
-              fontSize: '1.25rem',
-              color: 'rgba(255,255,255,0.6)',
-              lineHeight: 1.7,
-              maxWidth: '600px',
-              margin: '0 auto'
-            }}>
+            </motion.h1>
+            <motion.p variants={fadeUp} style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.25rem)', color: 'var(--muted)', lineHeight: 1.7 }}>
               {t('services.intro')}
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* Services Detail Section */}
-      <section style={{ padding: '80px 0' }}>
-        <div className="container-custom">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '100px' }}>
-            {services.map((service, index) => (
+      {/* ============ SERVICES DETAIL ============ */}
+      <section className="section" style={{ background: 'var(--bg)' }}>
+        <div className="container-custom" style={{ display: 'flex', flexDirection: 'column', gap: '72px' }}>
+          {services.map((service, index) => {
+            const gold = index % 2 === 1;
+            const accent = gold ? '#d9901a' : '#1a6a9a';
+            const tint = gold ? 'rgba(245, 166, 35, 0.1)' : 'rgba(26, 106, 154, 0.08)';
+            const features = t(`services.${service.key}.features`, { returnObjects: true });
+            return (
               <motion.div
                 key={service.key}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.55 }}
                 className={`service-row service-row-${index % 2}`}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr',
-                  gap: '60px',
-                  alignItems: 'center'
-                }}
               >
-                {/* Icon/Visual */}
-                <div style={{ order: index % 2 === 1 ? 2 : 1 }} className={`service-visual service-visual-${index % 2}`}>
-                  <div style={{
-                    position: 'relative',
-                    aspectRatio: '4/3',
-                    background: `linear-gradient(135deg, ${service.color}15 0%, ${service.color}05 100%)`,
-                    border: `1px solid ${service.color}30`,
-                    borderRadius: '24px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    overflow: 'hidden'
-                  }}>
-                    {/* Grid overlay */}
-                    <div style={{
-                      position: 'absolute',
-                      inset: 0,
-                      backgroundImage: `linear-gradient(${service.color}10 1px, transparent 1px),
-                                       linear-gradient(90deg, ${service.color}10 1px, transparent 1px)`,
-                      backgroundSize: '30px 30px'
-                    }} />
-
-                    {/* Glow */}
-                    <div style={{
-                      position: 'absolute',
-                      width: '200px',
-                      height: '200px',
-                      background: `radial-gradient(circle, ${service.color}40 0%, transparent 70%)`,
-                      filter: 'blur(40px)'
-                    }} />
-
-                    <service.icon size={100} style={{ color: service.color, position: 'relative', zIndex: 10 }} strokeWidth={1} />
+                {/* Visual */}
+                <div className={`service-visual service-visual-${index % 2}`}>
+                  <div
+                    style={{
+                      position: 'relative',
+                      aspectRatio: '4 / 3',
+                      background: tint,
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-lg)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <div
+                      className="dot-grid"
+                      aria-hidden="true"
+                      style={{ position: 'absolute', inset: 0, opacity: 0.5 }}
+                    />
+                    <div
+                      style={{
+                        position: 'relative',
+                        width: '108px',
+                        height: '108px',
+                        borderRadius: '24px',
+                        background: 'white',
+                        border: '1px solid var(--border)',
+                        boxShadow: 'var(--shadow-soft)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <service.icon size={52} color={accent} strokeWidth={1.5} aria-hidden="true" />
+                    </div>
                   </div>
                 </div>
 
                 {/* Content */}
-                <div style={{ order: index % 2 === 1 ? 1 : 2 }} className={`service-content service-content-${index % 2}`}>
-                  <div style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '6px 14px',
-                    background: `${service.color}15`,
-                    border: `1px solid ${service.color}30`,
-                    borderRadius: '6px',
-                    marginBottom: '20px'
-                  }}>
-                    <span style={{ color: service.color, fontSize: '0.8rem', fontFamily: 'monospace' }}>
-                      {'<'}{service.key}{' />'}
-                    </span>
-                  </div>
-
-                  <h2 style={{
-                    fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
-                    fontWeight: 700,
-                    color: 'white',
-                    marginBottom: '20px'
-                  }}>
+                <div className={`service-content service-content-${index % 2}`}>
+                  <span className="eyebrow" style={{ display: 'inline-block', marginBottom: '14px', color: accent }}>
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h2 className="heading-2" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', marginBottom: '16px' }}>
                     {t(`services.${service.key}.title`)}
                   </h2>
-                  <p style={{
-                    color: 'rgba(255,255,255,0.7)',
-                    fontSize: '1.05rem',
-                    lineHeight: 1.8,
-                    marginBottom: '28px'
-                  }}>
+                  <p style={{ color: 'var(--muted)', fontSize: '1.02rem', lineHeight: 1.8, marginBottom: '26px' }}>
                     {t(`services.${service.key}.description`)}
                   </p>
-
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                    {t(`services.${service.key}.features`, { returnObjects: true }).map((feature, idx) => (
-                      <motion.li
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: '1fr', gap: '12px' }} className="feature-list">
+                    {Array.isArray(features) && features.map((feature, idx) => (
+                      <li
                         key={idx}
-                        initial={{ opacity: 0, x: isRTL ? 10 : -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: idx * 0.1 }}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          gap: '12px',
-                          marginBottom: '12px',
-                          flexDirection: isRTL ? 'row-reverse' : 'row'
-                        }}
+                        style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}
                       >
-                        <div style={{
-                          width: '22px',
-                          height: '22px',
-                          borderRadius: '6px',
-                          background: `${service.color}20`,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0,
-                          marginTop: '2px'
-                        }}>
-                          <Check size={12} style={{ color: service.color }} />
-                        </div>
-                        <span style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.95rem' }}>{feature}</span>
-                      </motion.li>
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            width: '22px',
+                            height: '22px',
+                            borderRadius: '7px',
+                            background: tint,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                            marginTop: '2px',
+                          }}
+                        >
+                          <Check size={13} color={accent} />
+                        </span>
+                        <span style={{ color: 'var(--ink-soft)', fontSize: '0.96rem', lineHeight: 1.5 }}>{feature}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
               </motion.div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* Process Section */}
-      <section style={{
-        padding: '100px 0',
-        position: 'relative',
-        background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, transparent 50%, rgba(30, 41, 59, 0.5) 100%)'
-      }}>
+      {/* ============ PROCESS ============ */}
+      <section className="section" style={{ background: 'var(--bg-soft)' }}>
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            style={{ textAlign: 'center', marginBottom: '60px' }}
+            className="section-header"
           >
-            <h2 style={{
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 800,
-              color: 'white',
-              marginBottom: '16px'
-            }}>
-              <span style={{ color: '#f5a623' }}>{'// '}</span>
-              {t('process.title')}
-            </h2>
-            <p style={{
-              color: 'rgba(255,255,255,0.6)',
-              fontSize: '1.1rem',
-              maxWidth: '600px',
-              margin: '0 auto'
-            }}>
+            <h2 className="heading-2" style={{ marginBottom: '14px' }}>{t('process.title')}</h2>
+            <p style={{ color: 'var(--muted)', fontSize: '1.08rem' }}>
               {isRTL ? 'منهجيتنا المثبتة تضمن تسليم المشاريع بنجاح' : 'Our proven methodology ensures successful project delivery'}
             </p>
           </motion.div>
 
-          <div className="grid-3" style={{ display: 'grid', gap: '24px' }}>
-            {processSteps.map((step, index) => (
-              <motion.div
-                key={step.key}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                style={{
-                  position: 'relative',
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '20px',
-                  padding: '32px',
-                  overflow: 'hidden',
-                  transition: 'all 0.3s ease',
-                  textAlign: isRTL ? 'right' : 'left'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.borderColor = step.color;
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                {/* Step Number */}
-                <div style={{
-                  position: 'absolute',
-                  top: '16px',
-                  right: isRTL ? 'auto' : '16px',
-                  left: isRTL ? '16px' : 'auto',
-                  fontSize: '3rem',
-                  fontWeight: 800,
-                  color: 'rgba(255,255,255,0.05)',
-                  fontFamily: 'monospace'
-                }}>
-                  {step.number}
-                </div>
-
-                <div style={{
-                  width: '56px',
-                  height: '56px',
-                  background: `${step.color}15`,
-                  border: `1px solid ${step.color}30`,
-                  borderRadius: '14px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '20px',
-                  marginLeft: isRTL ? 'auto' : '0',
-                  marginRight: isRTL ? '0' : 'auto'
-                }}>
-                  <step.icon size={26} style={{ color: step.color }} />
-                </div>
-
-                <h3 style={{
-                  fontSize: '1.25rem',
-                  fontWeight: 600,
-                  color: 'white',
-                  marginBottom: '12px'
-                }}>
-                  {t(`process.${step.key}.title`)}
-                </h3>
-                <p style={{
-                  color: 'rgba(255,255,255,0.6)',
-                  fontSize: '0.95rem',
-                  lineHeight: 1.7
-                }}>
-                  {t(`process.${step.key}.description`)}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+          <motion.div className="grid-3" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}>
+            {processSteps.map((step, index) => {
+              const gold = index % 2 === 1;
+              const accent = gold ? '#d9901a' : '#1a6a9a';
+              return (
+                <motion.div key={step.key} variants={fadeUp} className="card" style={{ textAlign: isRTL ? 'right' : 'left', position: 'relative' }}>
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      top: '20px',
+                      insetInlineEnd: '24px',
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '2.4rem',
+                      fontWeight: 700,
+                      color: 'var(--border)',
+                      lineHeight: 1,
+                    }}
+                  >
+                    {step.number}
+                  </span>
+                  <div
+                    className="icon-box"
+                    style={{
+                      margin: 0,
+                      marginBottom: '18px',
+                      backgroundColor: gold ? 'rgba(245, 166, 35, 0.12)' : 'rgba(26, 106, 154, 0.09)',
+                    }}
+                  >
+                    <step.icon size={24} color={accent} aria-hidden="true" />
+                  </div>
+                  <h3 className="heading-3" style={{ fontSize: '1.18rem', marginBottom: '10px' }}>
+                    {t(`process.${step.key}.title`)}
+                  </h3>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.7 }}>
+                    {t(`process.${step.key}.description`)}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section style={{
-        padding: '100px 0',
-        position: 'relative'
-      }}>
+      {/* ============ FAQ ============ */}
+      <section className="section" style={{ background: 'var(--bg)' }}>
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            style={{ textAlign: 'center', marginBottom: '60px' }}
+            className="section-header"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '8px 20px',
-                background: 'rgba(96, 165, 250, 0.1)',
-                border: '1px solid rgba(96, 165, 250, 0.3)',
-                borderRadius: '50px',
-                marginBottom: '24px',
-                flexDirection: isRTL ? 'row-reverse' : 'row'
-              }}
-            >
-              <HelpCircle size={16} style={{ color: '#60a5fa' }} />
-              <span style={{ color: '#60a5fa', fontSize: '0.9rem', fontWeight: 500 }}>
-                {isRTL ? 'أسئلة شائعة' : 'FAQ'}
-              </span>
-            </motion.div>
-
-            <h2 style={{
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 800,
-              color: 'white',
-              marginBottom: '16px'
-            }}>
-              <span style={{ color: '#f5a623' }}>{'// '}</span>
-              {isRTL ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
-            </h2>
-            <p style={{
-              color: 'rgba(255,255,255,0.6)',
-              fontSize: '1.1rem',
-              maxWidth: '600px',
-              margin: '0 auto'
-            }}>
-              {isRTL ? 'إجابات على الأسئلة الأكثر شيوعاً حول خدماتنا' : 'Answers to the most common questions about our services'}
-            </p>
+            <span className="eyebrow" style={{ display: 'inline-block', marginBottom: '14px' }}>{isRTL ? 'أسئلة شائعة' : 'FAQ'}</span>
+            <h2 className="heading-2">{isRTL ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h2>
           </motion.div>
 
-          <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                style={{
-                  background: openFAQ === index ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.03)',
-                  border: openFAQ === index ? '1px solid rgba(96, 165, 250, 0.3)' : '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: '16px',
-                  overflow: 'hidden',
-                  transition: 'all 0.3s ease'
-                }}
-              >
-                <button
-                  onClick={() => toggleFAQ(index)}
+          <div style={{ maxWidth: '780px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {faqs.map((faq, index) => {
+              const open = openFAQ === index;
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
                   style={{
-                    width: '100%',
-                    padding: '24px 28px',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '16px',
-                    textAlign: isRTL ? 'right' : 'left',
-                    flexDirection: isRTL ? 'row-reverse' : 'row'
+                    background: 'white',
+                    border: open ? '1px solid rgba(26, 106, 154, 0.4)' : '1px solid var(--border)',
+                    borderRadius: '14px',
+                    overflow: 'hidden',
+                    boxShadow: open ? 'var(--shadow-soft)' : 'none',
+                    transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
                   }}
                 >
-                  <span style={{
-                    color: openFAQ === index ? '#60a5fa' : 'white',
-                    fontSize: '1.05rem',
-                    fontWeight: 600,
-                    transition: 'color 0.3s ease',
-                    lineHeight: 1.5
-                  }}>
-                    {faq.q}
-                  </span>
-                  <motion.div
-                    animate={{ rotate: openFAQ === index ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                    style={{ flexShrink: 0 }}
+                  <button
+                    onClick={() => toggleFAQ(index)}
+                    aria-expanded={open}
+                    style={{
+                      width: '100%',
+                      padding: '22px 26px',
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '16px',
+                      textAlign: isRTL ? 'right' : 'left',
+                    }}
                   >
-                    <ChevronDown size={20} style={{ color: openFAQ === index ? '#60a5fa' : 'rgba(255,255,255,0.4)' }} />
-                  </motion.div>
-                </button>
-
-                <AnimatePresence>
-                  {openFAQ === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      style={{ overflow: 'hidden' }}
-                    >
-                      <p style={{
-                        padding: '0 28px 24px',
-                        color: 'rgba(255,255,255,0.6)',
-                        fontSize: '0.95rem',
-                        lineHeight: 1.8,
-                        margin: 0,
-                        textAlign: isRTL ? 'right' : 'left'
-                      }}>
-                        {faq.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
+                    <span style={{ color: open ? 'var(--primary)' : 'var(--ink)', fontSize: '1.02rem', fontWeight: 600, lineHeight: 1.5, fontFamily: 'var(--font-display)' }}>
+                      {faq.q}
+                    </span>
+                    <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.3 }} style={{ flexShrink: 0, display: 'flex' }}>
+                      <ChevronDown size={20} color={open ? '#1a6a9a' : '#586573'} />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: 'easeInOut' }}
+                        style={{ overflow: 'hidden' }}
+                      >
+                        <p style={{ padding: '0 26px 22px', color: 'var(--muted)', fontSize: '0.96rem', lineHeight: 1.8, margin: 0, textAlign: isRTL ? 'right' : 'left' }}>
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section style={{ padding: '80px 0' }}>
+      {/* ============ CTA ============ */}
+      <section className="section" style={{ background: 'var(--bg)', paddingTop: 0 }}>
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
             style={{
-              background: 'linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(245, 166, 35, 0.1) 100%)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: '24px',
-              padding: '60px 40px',
-              textAlign: 'center',
               position: 'relative',
-              overflow: 'hidden'
+              background: 'var(--deep)',
+              borderRadius: '24px',
+              padding: 'clamp(48px, 7vw, 80px) clamp(24px, 6vw, 72px)',
+              textAlign: 'center',
+              overflow: 'hidden',
             }}
           >
-            <div style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage: `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                               linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)`,
-              backgroundSize: '40px 40px'
-            }} />
-
-            <div style={{ position: 'relative', zIndex: 10 }}>
-              <h2 style={{
-                fontSize: 'clamp(1.5rem, 3vw, 2.5rem)',
-                fontWeight: 700,
-                color: 'white',
-                marginBottom: '16px'
-              }}>
-                {isRTL ? 'هل أنت مستعد لبدء مشروعك؟' : 'Ready to Start Your Project?'}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)',
+                backgroundSize: '22px 22px',
+                maskImage: 'radial-gradient(circle at 80% 20%, black, transparent 60%)',
+                WebkitMaskImage: 'radial-gradient(circle at 80% 20%, black, transparent 60%)',
+                pointerEvents: 'none',
+              }}
+            />
+            <div style={{ position: 'relative', maxWidth: '560px', margin: '0 auto' }}>
+              <h2 className="heading-2" style={{ color: 'white', marginBottom: '16px' }}>
+                {isRTL ? 'هل أنت مستعد لبدء مشروعك؟' : 'Ready to start your project?'}
               </h2>
-              <p style={{
-                color: 'rgba(255,255,255,0.7)',
-                fontSize: '1.1rem',
-                marginBottom: '32px',
-                maxWidth: '500px',
-                margin: '0 auto 32px'
-              }}>
+              <p style={{ color: 'rgba(255, 255, 255, 0.72)', marginBottom: '32px', fontSize: '1.06rem', lineHeight: 1.7 }}>
                 {isRTL ? 'دعنا نناقش كيف يمكننا تحويل رؤيتك إلى واقع.' : "Let's discuss how we can help bring your vision to life."}
               </p>
-              <a
-                href="/contact"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '16px 40px',
-                  background: 'linear-gradient(135deg, #f5a623 0%, #fbbf24 100%)',
-                  color: '#0f172a',
-                  fontWeight: 600,
-                  fontSize: '1rem',
-                  borderRadius: '12px',
-                  textDecoration: 'none',
-                  boxShadow: '0 8px 32px rgba(245, 166, 35, 0.4)',
-                  transition: 'all 0.3s ease',
-                  flexDirection: isRTL ? 'row-reverse' : 'row'
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = '0 12px 40px rgba(245, 166, 35, 0.5)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 8px 32px rgba(245, 166, 35, 0.4)';
-                }}
-              >
+              <Link to="/contact" className="btn btn-accent">
                 {isRTL ? 'تواصل معنا' : 'Get in Touch'}
-                <Arrow size={18} />
-              </a>
+                <Arrow size={18} aria-hidden="true" />
+              </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
       <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 0.3; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.1); }
+        .service-row {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 36px;
+          align-items: center;
+        }
+        .service-visual { order: 1; }
+        .service-content { order: 2; }
+        .feature-list {
+          grid-template-columns: 1fr;
+        }
+        @media (min-width: 640px) {
+          .feature-list {
+            grid-template-columns: 1fr 1fr !important;
+          }
         }
         @media (min-width: 1024px) {
           .service-row {
-            grid-template-columns: 1fr 1fr !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
           }
-          .service-row-1 .service-visual {
-            order: 2 !important;
-          }
-          .service-row-1 .service-content {
-            order: 1 !important;
-          }
+          .service-row-1 .service-visual { order: 2; }
+          .service-row-1 .service-content { order: 1; }
         }
       `}</style>
     </div>

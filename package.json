@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "sitemap": "node scripts/sitemap.js",
     "prerender": "node scripts/prerender.js"
   },
   "dependencies": {

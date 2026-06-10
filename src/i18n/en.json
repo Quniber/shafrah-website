@@ -10,9 +10,13 @@
   },
   "hero": {
     "headline": "Transforming Ideas Into Digital Excellence",
+    "badge": "Software Development Company · Doha, Qatar",
+    "titlePre": "We transform ideas into",
+    "titleAccent": "digital excellence",
     "subheadline": "We build custom websites, mobile apps, and software solutions that drive your business forward. From concept to launch, we're your trusted technology partner.",
     "cta1": "Start Your Project",
-    "cta2": "View Our Services"
+    "cta2": "View Our Services",
+    "techLabel": "Technologies we build with"
   },
   "services": {
     "title": "Our Services",
@@ -116,8 +120,13 @@
       "error": "Something went wrong. Please try again."
     }
   },
+  "testimonials": {
+    "title": "What Our Clients Say",
+    "intro": "Our clients' feedback speaks to the quality of our work."
+  },
   "footer": {
     "tagline": "Building digital excellence, one project at a time.",
+    "madeIn": "Crafted with pride in Qatar",
     "quickLinks": "Quick Links",
     "contactUs": "Contact Us",
     "legal": "Legal",

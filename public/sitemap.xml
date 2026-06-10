@@ -4,70 +4,216 @@
   <url>
     <loc>https://shafrah.qa/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/?lang=ar"/>
-    <lastmod>2026-03-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://shafrah.qa/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/about"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/about?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/about"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shafrah.qa/services</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/services"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/services?lang=ar"/>
-    <lastmod>2026-03-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/services"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://shafrah.qa/portfolio</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/portfolio"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/portfolio?lang=ar"/>
-    <lastmod>2026-03-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/portfolio"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shafrah.qa/blog</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/blog?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://shafrah.qa/contact</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/contact"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/contact?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/contact"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- Blog Posts -->
+  <url>
+    <loc>https://shafrah.qa/start</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/start"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/start"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/start"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/refund-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/refund-policy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/refund-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/refund-policy"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/terms"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
   <url>
     <loc>https://shafrah.qa/blog/app-development-qatar-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog/app-development-qatar-2024"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/blog/app-development-qatar-2024?lang=ar"/>
-    <lastmod>2024-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog/app-development-qatar-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog/app-development-qatar-2024"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shafrah.qa/blog/best-software-company-doha</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog/best-software-company-doha"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/blog/best-software-company-doha?lang=ar"/>
-    <lastmod>2024-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog/best-software-company-doha"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog/best-software-company-doha"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shafrah.qa/blog/web-development-tips-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog/web-development-tips-2024"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/blog/web-development-tips-2024?lang=ar"/>
-    <lastmod>2024-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog/web-development-tips-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog/web-development-tips-2024"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/about"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/services"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/portfolio"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/contact"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/start</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/start"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/start"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/start"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/refund-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/refund-policy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/refund-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/refund-policy"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/terms"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/blog/app-development-qatar-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog/app-development-qatar-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog/app-development-qatar-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog/app-development-qatar-2024"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/blog/best-software-company-doha</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog/best-software-company-doha"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog/best-software-company-doha"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog/best-software-company-doha"/>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shafrah.qa/ar/blog/web-development-tips-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shafrah.qa/blog/web-development-tips-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shafrah.qa/ar/blog/web-development-tips-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shafrah.qa/blog/web-development-tips-2024"/>
+    <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

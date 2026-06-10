@@ -4,23 +4,17 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, extname } from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { applySeo, CONTENT_ROUTES, STANDALONE_ROUTES } from './seo.js';
+import { generateSitemap } from './sitemap.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const projectRoot = join(__dirname, '..');
 const distDir = join(projectRoot, 'dist');
 
-const routes = [
-  '/',
-  '/about',
-  '/services',
-  '/portfolio',
-  '/blog',
-  '/contact',
-  '/blog/app-development-qatar-2024',
-  '/blog/best-software-company-doha',
-  '/blog/web-development-tips-2024',
-];
+// English routes + their Arabic `/ar` counterparts + standalone (English-only).
+const arRoutes = CONTENT_ROUTES.map((r) => (r === '/' ? '/ar' : `/ar${r}`));
+const routes = [...CONTENT_ROUTES, ...STANDALONE_ROUTES, ...arRoutes];
 
 const MIME_TYPES = {
   '.html': 'text/html',
@@ -40,6 +34,10 @@ const MIME_TYPES = {
   '.webm': 'video/webm',
   '.mp4': 'video/mp4',
 };
+
+// Step 0: Regenerate the sitemap (Vite copies public/ into dist/ during build).
+console.log('Generating sitemap...');
+generateSitemap();
 
 // Step 1: Build the site
 console.log('Building the site...');
@@ -94,8 +92,11 @@ server.listen(PORT, async () => {
       // Wait a bit extra for any animations/lazy content
       await page.waitForFunction(() => document.readyState === 'complete', { timeout: 10000 });
 
-      const html = await page.content();
+      let html = await page.content();
       await page.close();
+
+      // Inject per-route SEO metadata (unique title/description, self-canonical).
+      html = applySeo(html, route);
 
       // Determine output path
       let outputPath;

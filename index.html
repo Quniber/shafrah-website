@@ -74,6 +74,52 @@
     <meta name="theme-color" content="#0f172a" />
     <meta name="msapplication-TileColor" content="#0f172a" />
 
+    <!-- Marketing pixels (Snap + TikTok) — deferred until window.load to keep them off the LCP critical path -->
+    <script>
+      window.addEventListener('load', function () {
+        // Snap Pixel
+        (function (e, t, n) {
+          if (e.snaptr) return;
+          var a = e.snaptr = function () {
+            a.handleRequest ? a.handleRequest.apply(a, arguments) : a.queue.push(arguments);
+          };
+          a.queue = [];
+          var s = 'script', r = t.createElement(s);
+          r.async = !0;
+          r.src = n;
+          var u = t.getElementsByTagName(s)[0];
+          u.parentNode.insertBefore(r, u);
+        })(window, document, 'https://sc-static.net/scevent.min.js');
+        snaptr('init', '69e8c624-efb8-4702-9fc8-b169f353548c', {});
+        snaptr('track', 'PAGE_VIEW');
+
+        // TikTok Pixel
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject = t;
+          var ttq = w[t] = w[t] || [];
+          ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
+          ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } };
+          for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+          ttq.instance = function (t) {
+            for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+            return e;
+          };
+          ttq.load = function (e, n) {
+            var r = "https://analytics.tiktok.com/i18n/pixel/events.js";
+            ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r;
+            ttq._t = ttq._t || {}; ttq._t[e] = +new Date;
+            ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+            n = document.createElement("script");
+            n.type = "text/javascript"; n.async = !0; n.src = r + "?sdkid=" + e + "&lib=" + t;
+            e = document.getElementsByTagName("script")[0];
+            e.parentNode.insertBefore(n, e);
+          };
+          ttq.load('D7L9GARC77UCN2JB15OG');
+          ttq.page();
+        }(window, document, 'ttq');
+      });
+    </script>
+
     <!-- Structured Data - Organization -->
     <script type="application/ld+json">
     {
@@ -256,7 +302,53 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <header>
+          <h1>Shafrah | شفرة — Software Development Company in Qatar</h1>
+          <nav>
+            <a href="/">Home</a> ·
+            <a href="/about">About</a> ·
+            <a href="/services">Services</a> ·
+            <a href="/portfolio">Portfolio</a> ·
+            <a href="/blog">Blog</a> ·
+            <a href="/contact">Contact</a>
+          </nav>
+        </header>
+        <main>
+          <section>
+            <h2>About Shafrah</h2>
+            <p>Shafrah (شفرة) is Qatar's trusted technology partner. We build custom websites, mobile apps (iOS &amp; Android), and software solutions for businesses across Qatar and the GCC region. We work in English and Arabic with full RTL support.</p>
+          </section>
+          <section>
+            <h2>Services</h2>
+            <ul>
+              <li><strong>Web Development</strong> — Modern, responsive bilingual websites built with React, Vue, and Next.js.</li>
+              <li><strong>Mobile App Development</strong> — Native and cross-platform iOS / Android apps using Flutter, React Native, Swift, and Kotlin.</li>
+              <li><strong>Custom Software Development</strong> — Tailored backend systems and internal tools.</li>
+              <li><strong>UI/UX Design</strong> — User-centered design for web and mobile applications.</li>
+            </ul>
+          </section>
+          <section lang="ar" dir="rtl">
+            <h2>عن شفرة</h2>
+            <p>شفرة شركة تطوير برمجيات مقرها قطر. نقدّم خدمات تصميم وتطوير المواقع، تطبيقات الجوال (iOS و Android)، والحلول البرمجية المخصصة في الدوحة وجميع أنحاء قطر ومنطقة الخليج.</p>
+          </section>
+          <section>
+            <h2>Contact</h2>
+            <address>
+              Shafrah<br>
+              Al Rayyan, Doha, Qatar<br>
+              Email: <a href="mailto:info@shafrah.qa">info@shafrah.qa</a><br>
+              Phone: <a href="tel:+97450002048">+974 5000 2048</a><br>
+              Working hours: Sunday–Thursday, 09:00–16:00 AST
+            </address>
+          </section>
+        </main>
+        <footer>
+          <p>© Shafrah. Software development services in Qatar. <a href="/llms.txt">LLM-readable summary</a> · <a href="/sitemap.xml">Sitemap</a></p>
+        </footer>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,18 +1,26 @@
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { localizePath, stripLangPrefix } from '../utils/locale';
 
 export const useLanguage = () => {
   const { i18n } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
 
+  // Switch language by navigating to the same page under the other language's
+  // URL (/about <-> /ar/about). The URL change drives i18n via App's LangSync.
   const toggleLanguage = () => {
-    const newLang = i18n.language === 'en' ? 'ar' : 'en';
-    i18n.changeLanguage(newLang);
+    const newLang = i18n.language === 'ar' ? 'en' : 'ar';
     localStorage.setItem('language', newLang);
+    const bare = stripLangPrefix(location.pathname);
+    navigate(localizePath(bare, newLang) + location.search + location.hash);
   };
 
   const setLanguage = (lang) => {
-    i18n.changeLanguage(lang);
     localStorage.setItem('language', lang);
+    const bare = stripLangPrefix(location.pathname);
+    navigate(localizePath(bare, lang) + location.search + location.hash);
   };
 
   useEffect(() => {

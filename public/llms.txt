@@ -1,0 +1,51 @@
+# Shafrah | شفرة
+
+> Shafrah is a Qatar-based software development company building custom websites, mobile applications, and bespoke software solutions for clients across Qatar and the GCC region. We work in English and Arabic.
+
+## Company
+
+- **Legal name:** Shafrah (شفرة)
+- **Founded:** 2024
+- **Headquarters:** Al Rayyan, Doha, Qatar
+- **Website:** https://shafrah.qa
+- **Email:** info@shafrah.qa
+- **Phone:** +974 5000 2048
+- **Working hours:** Sunday–Thursday, 09:00–16:00 Arabia Standard Time
+- **Languages:** English, Arabic (formal MSA)
+
+## Services
+
+- **Web Development** — Modern responsive websites built with React, Vue, and Next.js. Bilingual (English / Arabic) sites with full RTL support.
+- **Mobile App Development** — Native and cross-platform applications for iOS and Android using Flutter, React Native, Swift, and Kotlin.
+- **Custom Software Development** — Tailored backend systems, internal tools, and bespoke software for businesses.
+- **UI/UX Design** — User-centered interface design for web and mobile applications.
+
+## Technology stack
+
+- **Frontend:** React, Vue.js, Next.js, TypeScript, Tailwind CSS, Framer Motion, GSAP
+- **Mobile:** Flutter, React Native, Swift, Kotlin
+- **Backend:** Node.js, Python, Express, FastAPI
+- **Database:** PostgreSQL, MongoDB, Redis
+- **Cloud & infra:** AWS, Azure, Docker, Vercel
+- **AI/ML integration:** OpenAI, Anthropic Claude, custom LLM workflows
+
+## Why Shafrah
+
+- Local Qatar presence with native Arabic + English fluency
+- Full bilingual implementation: independently authored Arabic content (formal MSA), not literal translation
+- Strong focus on visual polish, animation, and bilingual RTL layouts
+- End-to-end delivery from concept to launch
+- Remote-friendly collaboration with milestone-based delivery
+
+## Pages
+
+- [Home](https://shafrah.qa/): Company overview and services
+- [About](https://shafrah.qa/about): Company story, mission, team
+- [Services](https://shafrah.qa/services): Detailed service catalog
+- [Portfolio](https://shafrah.qa/portfolio): Selected client work
+- [Blog](https://shafrah.qa/blog): Articles on software development in Qatar
+- [Contact](https://shafrah.qa/contact): Contact form and direct details
+
+## Contact
+
+For project quotations, partnership inquiries, or general questions, contact info@shafrah.qa or call +974 5000 2048. We respond within one business day during working hours.
