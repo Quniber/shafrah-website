@@ -17,6 +17,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { projects } from '../data/projects';
 
 // Shafrah official brand mark — { </> } code glyph
 const ShafrahMark = ({ size = 40, brace = '#1a6a9a', angle = '#f5a623', slash = '#1a3a4a' }) => (
@@ -509,6 +510,94 @@ const Home = () => {
                 </div>
               </motion.div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ============ CLIENTS / OUR WORK ============ */}
+      <section className="section" style={{ background: 'var(--bg-soft)', textAlign: 'center' }}>
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            style={{ maxWidth: '640px', margin: '0 auto 40px' }}
+          >
+            <span className="eyebrow" style={{ display: 'inline-block', marginBottom: '14px' }}>
+              {isRTL ? 'عملاؤنا' : 'Our Clients'}
+            </span>
+            <h2 className="heading-2" style={{ marginBottom: '14px' }}>
+              {isRTL ? 'مواقع أنجزناها لعملائنا' : 'Websites we’ve built for clients'}
+            </h2>
+            <p style={{ color: 'var(--muted)', fontSize: '1.05rem', lineHeight: 1.7 }}>
+              {isRTL
+                ? 'نفخر بثقة عملائنا. إليك بعض المواقع التي صممناها وأطلقناها.'
+                : 'Trusted by businesses to design and launch their online presence.'}
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-60px' }}
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '20px',
+              justifyContent: 'center',
+            }}
+          >
+            {projects
+              .filter((p) => p.category === 'web' && p.url)
+              .map((client) => (
+                <motion.a
+                  key={client.id}
+                  variants={fadeUp}
+                  whileHover={{ y: -4 }}
+                  href={client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '14px',
+                    background: 'white',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-lg)',
+                    boxShadow: 'var(--shadow-xs)',
+                    padding: '28px 32px',
+                    textDecoration: 'none',
+                    minWidth: '240px',
+                  }}
+                >
+                  <img
+                    src={client.logo}
+                    alt={isRTL ? client.title.ar : client.title.en}
+                    loading="lazy"
+                    style={{ height: '52px', maxWidth: '200px', objectFit: 'contain' }}
+                  />
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--primary)', fontSize: '0.88rem', fontWeight: 600 }}>
+                    <Globe size={14} aria-hidden="true" />
+                    {isRTL ? 'زيارة الموقع' : 'Visit live site'}
+                  </span>
+                </motion.a>
+              ))}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            style={{ marginTop: '40px' }}
+          >
+            <Link to="/portfolio" className="btn btn-secondary">
+              {isRTL ? 'عرض جميع الأعمال' : 'View all work'}
+              <Arrow size={18} aria-hidden="true" />
+            </Link>
           </motion.div>
         </div>
       </section>

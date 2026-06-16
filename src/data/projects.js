@@ -1,5 +1,42 @@
 export const projects = [
   {
+    id: 'alkubaisi-medical',
+    category: 'web',
+    logo: '/clients/alkubaisi-logo.png',
+    logoBg: 'light',
+    url: 'https://alkubaisimedical.com/en/',
+    title: {
+      en: 'Dr. Shaikha AlKubaisi Medical Center',
+      ar: 'مركز د. شيخة الكبيسي الطبي'
+    },
+    description: {
+      en: 'A bilingual website for a premium Doha medical center specializing in dermatology & cosmetics, dentistry, and neurosurgery. Showcases services, specialist doctors, and integrated WhatsApp appointment booking.',
+      ar: 'موقع ثنائي اللغة لمركز طبي راقٍ في الدوحة متخصص في الجلدية والتجميل وطب الأسنان وجراحة الأعصاب. يعرض الخدمات والأطباء المختصين مع حجز المواعيد عبر واتساب.'
+    },
+    features: {
+      en: [
+        'Fully bilingual interface (Arabic & English)',
+        'Service pages for dermatology, dentistry & neurosurgery',
+        'Specialist doctor profiles',
+        'WhatsApp-integrated appointment booking',
+        'Responsive, mobile-first design',
+        'SEO-optimized for local search'
+      ],
+      ar: [
+        'واجهة ثنائية اللغة بالكامل (عربي وإنجليزي)',
+        'صفحات خدمات للجلدية وطب الأسنان وجراحة الأعصاب',
+        'ملفات تعريف الأطباء المختصين',
+        'حجز المواعيد عبر واتساب',
+        'تصميم متجاوب يبدأ من الجوال',
+        'تحسين لمحركات البحث المحلية'
+      ]
+    },
+    platforms: ['Web'],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'WhatsApp API'],
+    status: { en: 'Live', ar: 'مباشر' },
+    color: '#0e7c7b'
+  },
+  {
     id: 'beauty-porter',
     category: 'mobile',
     logo: '/portfolio/beauty-porter/logo.svg',

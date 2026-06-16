@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from '../components/common/LangLink';
 import { motion } from 'framer-motion';
-import { Check, Smartphone, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Check, Smartphone, Globe, ExternalLink, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { projects } from '../data/projects';
 
@@ -73,7 +73,12 @@ const Portfolio = () => {
             viewport={{ once: true, margin: '-60px' }}
           >
             {projects.map((project) => {
-              const isWhiteLogo = project.id === 'beauty-porter';
+              const isWeb = project.category === 'web';
+              const isWhiteLogo = project.id === 'beauty-porter' || project.logoBg === 'light';
+              const TypeIcon = isWeb ? Globe : Smartphone;
+              const typeLabel = isWeb
+                ? (isRTL ? 'موقع إلكتروني' : 'Website')
+                : (isRTL ? 'تطبيق جوال' : 'Mobile App');
               return (
                 <motion.article
                   key={project.id}
@@ -139,8 +144,8 @@ const Portfolio = () => {
                             fontWeight: 600,
                           }}
                         >
-                          <Smartphone size={14} aria-hidden="true" />
-                          {isRTL ? 'تطبيق جوال' : 'Mobile App'}
+                          <TypeIcon size={14} aria-hidden="true" />
+                          {typeLabel}
                         </span>
                         <span
                           style={{
@@ -232,6 +237,26 @@ const Portfolio = () => {
                           </span>
                         ))}
                       </div>
+                      {isWeb && project.url && (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '7px',
+                            marginTop: '18px',
+                            color: 'var(--primary)',
+                            fontSize: '0.9rem',
+                            fontWeight: 600,
+                            textDecoration: 'none',
+                          }}
+                        >
+                          {isRTL ? 'زيارة الموقع' : 'Visit live site'}
+                          <ExternalLink size={15} aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.article>
