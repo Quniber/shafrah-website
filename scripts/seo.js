@@ -7,6 +7,8 @@
 //
 // Shared by scripts/prerender.js (build time) and scripts/sitemap.js.
 
+import { projects } from '../src/data/projects.js';
+
 export const SITE = 'https://shafrah.qa';
 
 // Bare (English) paths that exist in BOTH languages. Each is prerendered at
@@ -157,6 +159,81 @@ function sub(html, re, replacement, label, route) {
   return html.replace(re, replacement);
 }
 
+// Short, human breadcrumb labels per route (Google shows these in SERPs).
+const ROUTE_NAMES = {
+  '/about': { en: 'About', ar: 'من نحن' },
+  '/services': { en: 'Services', ar: 'الخدمات' },
+  '/portfolio': { en: 'Portfolio', ar: 'أعمالنا' },
+  '/blog': { en: 'Blog', ar: 'المدونة' },
+  '/contact': { en: 'Contact', ar: 'تواصل معنا' },
+  '/start': { en: 'Start Your Project', ar: 'ابدأ مشروعك' },
+  '/refund-policy': { en: 'Refund Policy', ar: 'سياسة الاسترجاع' },
+  '/terms': { en: 'Terms & Conditions', ar: 'الشروط والأحكام' },
+};
+
+// Build route-specific JSON-LD: a BreadcrumbList for every subpage, plus an
+// ItemList of the real client projects on the portfolio page. Returned as one
+// or more <script type="application/ld+json"> blocks (already escaped-safe —
+// values come from our own data, JSON.stringify handles quoting).
+function buildStructuredData(bare, lang, canonical) {
+  const isAr = lang === 'ar';
+  const home = urlFor('/', lang);
+  const blocks = [];
+
+  // Breadcrumbs — skip the homepage (it has no trail).
+  if (bare !== '/') {
+    const items = [{ name: isAr ? 'الرئيسية' : 'Home', url: home }];
+    if (bare.startsWith('/blog/')) {
+      items.push({ name: isAr ? 'المدونة' : 'Blog', url: urlFor('/blog', lang) });
+      const meta = SEO[bare];
+      items.push({ name: isAr ? meta?.titleAr : meta?.title, url: canonical });
+    } else {
+      const n = ROUTE_NAMES[bare];
+      items.push({ name: n ? (isAr ? n.ar : n.en) : bare, url: canonical });
+    }
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map((it, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: it.name,
+        item: it.url,
+      })),
+    });
+  }
+
+  // Portfolio — list the live client projects as CreativeWorks Shafrah built.
+  if (bare === '/portfolio') {
+    const live = projects.filter((p) => p.url);
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: isAr ? 'أعمال شفرة' : 'Shafrah Portfolio',
+      url: canonical,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: live.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'CreativeWork',
+            name: isAr ? p.title.ar : p.title.en,
+            url: p.url,
+            description: isAr ? p.description.ar : p.description.en,
+            creator: { '@type': 'Organization', name: 'Shafrah', url: SITE },
+          },
+        })),
+      },
+    });
+  }
+
+  if (!blocks.length) return '';
+  return blocks
+    .map((b) => `<script type="application/ld+json">${JSON.stringify(b)}</script>`)
+    .join('\n');
+}
+
 // Rewrite the prerendered HTML <head> with this route's unique, language-correct
 // SEO metadata (title, description, canonical, OG/Twitter, hreflang, <html lang>).
 export function applySeo(html, route) {
@@ -198,5 +275,13 @@ export function applySeo(html, route) {
   if (meta.noindex) {
     html = html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, nofollow">');
   }
+
+  // Inject route-specific structured data (breadcrumbs + portfolio item list)
+  // just before </head>, unless the page is excluded from the index.
+  if (!meta.noindex) {
+    const ld = buildStructuredData(bare, lang, canonical);
+    if (ld) html = html.replace('</head>', `${ld}\n</head>`);
+  }
+
   return html;
 }

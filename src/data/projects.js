@@ -1,5 +1,116 @@
 export const projects = [
   {
+    id: 'solio',
+    category: 'web',
+    logo: '/clients/solio-logo.jpg',
+    logoBg: 'light',
+    url: 'https://solio.shafrah.qa',
+    title: {
+      en: 'SOLIO — Crafted in Qatar',
+      ar: 'سوليو — صُنع في قطر'
+    },
+    description: {
+      en: 'A bilingual clothing e-commerce store and admin panel for SOLIO, a Doha fashion label. Customers browse collections, pick sizes & colours, and check out for pickup or delivery, while admins manage products, stock, and orders.',
+      ar: 'متجر أزياء إلكتروني ثنائي اللغة مع لوحة تحكم لعلامة سوليو في الدوحة. يتصفح العملاء المجموعات ويختارون المقاسات والألوان ويكملون الطلب للاستلام أو التوصيل، بينما يدير المشرفون المنتجات والمخزون والطلبات.'
+    },
+    features: {
+      en: [
+        'Browse collections by category with product pages',
+        'Size & colour selection with per-variant stock',
+        'Cart & checkout (pickup or delivery) with order tracking',
+        'Admin panel: products, categories, orders & customers',
+        'Qatar courier (LogesTechs) delivery integration',
+        'Bilingual interface with full RTL (Arabic & English)'
+      ],
+      ar: [
+        'تصفح المجموعات حسب الفئة مع صفحات المنتجات',
+        'اختيار المقاس واللون مع مخزون لكل متغير',
+        'سلة وإتمام الطلب (استلام أو توصيل) مع تتبع الطلب',
+        'لوحة تحكم: المنتجات والفئات والطلبات والعملاء',
+        'تكامل مع شركة التوصيل القطرية (LogesTechs)',
+        'واجهة ثنائية اللغة مع دعم RTL كامل (عربي وإنجليزي)'
+      ]
+    },
+    platforms: ['Web'],
+    technologies: ['React', 'Vite', 'TypeScript', 'Tailwind', 'Express', 'Prisma', 'PostgreSQL'],
+    status: { en: 'Live', ar: 'مباشر' },
+    color: '#4A1F1F'
+  },
+  {
+    id: 'shafrah-bakery',
+    category: 'web',
+    logo: '/clients/baking-logo.png',
+    logoBg: 'light',
+    url: 'https://baking.qa',
+    title: {
+      en: 'Baking',
+      ar: 'بيكنق'
+    },
+    description: {
+      en: 'A complete online ordering platform for Baking, a boutique bakery in Doha specializing in fresh cookies and pastries. The storefront presents a rotating menu with daily-limited quantities, lets customers order for pickup or delivery anywhere in Qatar, and is paired with a full admin panel to manage the menu, daily stock, and orders in real time.',
+      ar: 'منصة طلب إلكتروني متكاملة لمخبز "بيكنق" في الدوحة، المتخصص في الكوكيز والمعجنات الطازجة. يعرض المتجر قائمة متجددة بكميات يومية محدودة، ويتيح للعملاء الطلب للاستلام أو التوصيل في جميع أنحاء قطر، مع لوحة تحكم كاملة لإدارة القائمة والمخزون اليومي والطلبات لحظياً.'
+    },
+    features: {
+      en: [
+        'Rotating menu of cookies & pastries with daily stock limits',
+        'Cart & checkout for pickup or delivery across Qatar',
+        'Live order tracking for customers',
+        'Bilingual storefront (Arabic & English) with full RTL',
+        'Admin panel: menu, pricing, daily quantities & orders board',
+        'Configurable store settings, delivery zones & opening hours'
+      ],
+      ar: [
+        'قائمة متجددة من الكوكيز والمعجنات بكميات يومية محدودة',
+        'سلة وإتمام الطلب للاستلام أو التوصيل في كل قطر',
+        'تتبع مباشر للطلبات من قبل العملاء',
+        'متجر ثنائي اللغة (عربي وإنجليزي) مع دعم RTL كامل',
+        'لوحة تحكم: القائمة والأسعار والكميات اليومية ولوحة الطلبات',
+        'إعدادات متجر قابلة للضبط، مناطق التوصيل وساعات العمل'
+      ]
+    },
+    platforms: ['Web'],
+    technologies: ['React', 'Vite', 'TypeScript', 'Tailwind', 'Express', 'Prisma', 'PostgreSQL'],
+    status: { en: 'Live', ar: 'مباشر' },
+    color: '#c98b6b'
+  },
+  {
+    id: 'arkaan-bookstore',
+    category: 'web',
+    logo: '/clients/arkaan-logo.png',
+    logoBg: 'light',
+    url: 'https://arkaan.qa',
+    title: {
+      en: 'Arkaan Bookstore',
+      ar: 'مكتبة أركان'
+    },
+    description: {
+      en: 'A full bilingual e-commerce platform for a Doha multi-corner store — books, Islamic products, stationery, and printing. Includes a customer storefront and a complete admin dashboard for products, categories, and orders.',
+      ar: 'منصة تجارة إلكترونية ثنائية اللغة لمتجر متعدد الأركان في الدوحة — كتب ومنتجات إسلامية وقرطاسية وطباعة. تتضمن واجهة متجر للعملاء ولوحة تحكم كاملة لإدارة المنتجات والفئات والطلبات.'
+    },
+    features: {
+      en: [
+        'Multi-corner storefront (Books, Islamic, Stationery, Printing)',
+        'Product variants with per-size & colour stock',
+        'Cart & wishlist with guest-to-account sync',
+        'Full admin dashboard with sales analytics',
+        'Bilingual interface with full RTL (Arabic & English)',
+        'Secure JWT auth & optimized responsive images'
+      ],
+      ar: [
+        'متجر متعدد الأركان (كتب، إسلامي، قرطاسية، طباعة)',
+        'متغيرات المنتج مع مخزون حسب المقاس واللون',
+        'سلة وقائمة أمنيات مع مزامنة الزائر بالحساب',
+        'لوحة تحكم كاملة مع تحليلات المبيعات',
+        'واجهة ثنائية اللغة مع دعم RTL كامل (عربي وإنجليزي)',
+        'مصادقة JWT آمنة وصور متجاوبة محسّنة'
+      ]
+    },
+    platforms: ['Web'],
+    technologies: ['React', 'Vite', 'Tailwind', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
+    status: { en: 'Live', ar: 'مباشر' },
+    color: '#1f5f4b'
+  },
+  {
     id: 'alkubaisi-medical',
     category: 'web',
     logo: '/clients/alkubaisi-logo.png',
