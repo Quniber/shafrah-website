@@ -4,7 +4,7 @@ export const projects = [
     category: 'web',
     logo: '/clients/solio-logo.jpg',
     logoBg: 'light',
-    url: 'https://solio.shafrah.qa',
+    url: 'https://soliofashion.com/',
     title: {
       en: 'SOLIO — Crafted in Qatar',
       ar: 'سوليو — صُنع في قطر'
